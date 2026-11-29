@@ -57,8 +57,8 @@ Columnas: **LP** Renzo · **INF** Gabriel S. · **SIS** Lucía · **DET** Gabrie
 | 5.1 | Simulacro de intrusión y prueba de autonomía | 16 | A | R | C | R | C | — | — | — | C | C | ✓ |
 | 5.2 | Acta de recepción, garantía y traspaso de soporte | 8 | R | C | R | C | A | — | I | I | I | — | ✓ |
 | 6.1 | Planificación del proyecto | 16 | R | C | C | C | A | — | — | — | — | — | ✓ |
-| 6.2 | Seguimiento y control | 48 | R/A | I | I | I | I | — | — | — | — | — | ✓ |
-| 6.3 | Cierre del proyecto | 8 | R/A | I | I | I | I | — | — | — | — | — | ✓ |
+| 6.2 | Seguimiento y control | 48 | R | I | I | I | A | — | — | — | — | — | ✓ |
+| 6.3 | Cierre del proyecto | 8 | R | I | I | I | A | — | — | — | — | — | ✓ |
 
 > ⚠️ **Verificación obligatoria:** los 26 paquetes tienen exactamente **1 A** y al menos **1 R**. Ningún paquete quedó sin Responsable y ningún paquete tiene dos Aprobadores.
 
