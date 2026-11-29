@@ -1,8 +1,39 @@
 # 👥 Matriz RACI — Versión probable
 ## Sistema integrado de detección de intrusiones y videovigilancia perimetral · Equipo 4 · Gestión de Proyectos · FIUNER
 
+> **Base:** EDT de 26 paquetes, **858 h**, **48 días hábiles, 01/03/2027 a 10/05/2027**, y roles de la Tarea 2.
 > **Regla:** **R** = Responsable (ejecuta) · **A** = Aprobador (único por paquete, responde por el resultado) · **C** = Consultado (se le pregunta antes) · **I** = Informado (se le avisa después) · **R/A** = ejecuta y aprueba (solo en gestión) · **—** = sin participación.
 > **Verificación:** cada fila tiene exactamente **1 A** y al menos **1 R**.
+
+## 0. Modelo que hay que entender antes de leer la matriz: Central / VMS / App NO son lo mismo
+
+En el mercado existe el modelo "central mirando cámaras 24/7". **Este proyecto NO usa ese modelo.** En este proyecto el flujo es en paralelo, no en cadena.
+
+```
+Sensor detecta intrusión en Sector 3
+        |
+        v
+  Sistema local (panel / VMS)
+        |
+        +------> 1) A CENTRAL: "Alarma Sector 3"
+        |        Central llama al sereno / manda patrulla
+        |
+        +------> 2) A APP: push "Intrusión Sector 3"
+        |        Sereno abre la app y ve la cámara de ese sector (desde VMS local)
+        |
+        +------> 3) A VMS: graba y muestra en vivo
+                 Sereno en garita ve todas las cámaras
+```
+
+La central y la app **no se hablan entre sí**. Las dos reciben del mismo sistema local, por caminos separados. Por eso son redundantes: si al sereno se le apaga el celular, igual la central llama. Si la central tarda, igual al sereno ya le sonó la app.
+
+| | ¿Quién lo opera? | ¿Qué recibe? | ¿Ve video? | ¿Avisa a la app? |
+|---|---|---|---|---|
+| **Central de monitoreo (CE)** | Empresa externa 24/7, contratada y pagada por el cliente | Solo señal de alarma con sector | **No** | **No** |
+| **VMS** | Cliente, en local (NVR/PC en la concesionaria) | Todas las cámaras, grabación 30 días | **Sí, todo** | No, es local |
+| **App** | Sereno / encargados en el celular | Push con sector + acceso a cámara de ese sector | Solo la cámara del evento, cuando lo abre | Es la que recibe, no la que manda |
+
+> **Por eso en la RACI:** GN es el único que habla con la central (1.5, 3.4, 5.1). LU es la que configura VMS y app (3.1, 3.2). En 1.5, 3.4 y 5.1 LU es solo C para que la app diga el mismo sector que GN le dijo a la central, no porque LU hable con la central.
 
 ## 1. Roles del proyecto y personas
 
@@ -12,13 +43,13 @@ Los roles vienen de la Tarea 2, sin cambios de personas. Solo se precisa el alca
 |---|---|---|---|---|---|
 | **RZ** | Director de Proyecto / Gestión y Compras | Renzo Grilletti | Azul — Equipo | Plan, línea base, presupuesto, compras, seguimiento, cambios Nivel 1 y 2, cierre. Único A de la mayoría de los paquetes técnicos. | Sin cambios. Se explicita que absorbe funciones de PMO. |
 | **GS** | Infraestructura Física y Redes | Gabriel Ivan Sosa Capelli | Azul — Equipo | Relevamiento, ingeniería de red, pliego de cuadrilla, supervisión de obra, rack/UPS, conexionado, planos conforme a obra. | Sin cambios. Se aclara que en 2.2-2.4 es supervisión parcial, no ejecución 100 %. |
-| **LU** | Sistemas Lógicos y Software | Lucia Urrestarazu | Azul — Equipo | Licencias VMS/app, instalación VMS, configuración de app y perfiles, manuales, capacitación. Enlace con proveedor de software. | Sin cambios. |
-| **GN** | Detección, Calibración y Enlace | Gabriel Eduardo Nuñez | Azul — Equipo | Diseño de detección, coordinación con central, calibración, integración, observación 7 días, simulacro. | Sin cambios. |
+| **LU** | Sistemas Lógicos y Software | Lucia Urrestarazu | Azul — Equipo | Licencias VMS/app, instalación VMS, configuración de app y perfiles, manuales, capacitación. Enlace con proveedor de software. **No coordina, no negocia ni prueba con la central.** | Sin cambios. Se aclara que su C en 1.5, 3.4 y 5.1 es solo por coherencia app vs central, no por interlocución. |
+| **GN** | Detección, Calibración y Enlace | Gabriel Eduardo Nuñez | Azul — Equipo | Diseño de detección, **único interlocutor con la central**, calibración, integración, observación 7 días, simulacro. Asegura que a la central le llegue la alarma con sector en ≤ 30 s. | Sin cambios. Se aclara que es el único que habla con la central. |
 | **GE** | Gerencia de la concesionaria — Sponsor / Comité de Dirección | Gerencia cliente | Verde — Gobierno | Aprueba ingeniería (Hito 1), zonas críticas (1.1), plan (6.1) y recepción definitiva (Hito 4). Aprueba cambios Nivel 3. | Sin cambios. Se la nombra como órgano de gobierno, no como un comité nuevo. |
 | **CU** | Cuadrilla externa de obra | Cuadrilla contratada (4 operarios) | Amarillo — Externo | Ejecuta zanjeo, cableado y montaje de postes/cámaras/sensores según pliego. | Sin cambios. |
-| **CE** | Central de monitoreo | Central tercerizada, contratada y pagada por el cliente | Amarillo — Externo | Recibe señal de alarma con sector, no video. Acuerda protocolo, participa en pruebas 1.5, 3.4 y 5.1. | Sin cambios. Se aclara que no es proveedora de la integradora. |
-| **PR** | Proveedores | Proveedor de hardware + Proveedor habitual de software (VMS/app) | Amarillo — Externo | Entregan equipos y licencias (2.1), dan soporte remoto en 3.1 y consultas de calibración. No desarrollan software. | Sin cambios. Se unifican en una sola columna para que la matriz sea legible. |
-| **US** | Usuarios finales | Sereno, Administración y Gerencia usuaria | Amarillo — Externo | Usan el sistema, asisten a capacitación, participan en simulacro. | Sin cambios. |
+| **CE** | Central de monitoreo | Central tercerizada, contratada y pagada por el cliente | Amarillo — Externo | **Recibe solo señal de alarma con sector, no video.** No mira cámaras, no recibe VMS, no avisa a la app. Acuerda protocolo, participa en pruebas 1.5, 3.4 y 5.1. Cuando recibe alarma, llama al sereno / manda patrulla según su protocolo. | Sin cambios. Se aclara que no es proveedora de la integradora y que no hace monitoreo de video. |
+| **PR** | Proveedores | Proveedor de hardware + Proveedor habitual de software (VMS/app) | Amarillo — Externo | Entregan equipos y licencias (2.1), dan soporte remoto en 3.1 y consultas de calibración. No desarrollan software. El VMS/app son licenciados de este proveedor, no de la central. | Sin cambios. Se unifican en una sola columna para que la matriz sea legible. |
+| **US** | Usuarios finales | Sereno, Administración y Gerencia usuaria | Amarillo — Externo | Usan el sistema: ven VMS, reciben app, asisten a capacitación, participan en simulacro. | Sin cambios. |
 
 ### Organigrama para la RACI
 
@@ -32,7 +63,8 @@ flowchart TD
     RZ -. coordina .-> CE["CE · Central"]
     RZ -. coordina .-> PR["PR · Proveedores"]
     LU -. capacita .-> US["US · Usuarios"]
-    GN -. prueba con .-> CE
+    GN -. único que prueba con .-> CE
+    LU -. configura VMS/app para .-> US
 ```
 
 ## 2. Matriz RACI — 26 paquetes
@@ -70,7 +102,11 @@ Lectura rápida: **R** hace, **A** responde y firma, **C** opina antes, **I** se
 
 ### Notas de lectura que evitan los errores típicos
 
-- **1.1:** la A es GE, no RZ, porque el criterio es “zonas críticas validadas por el cliente”. GS ejecuta, pero quien puede decir “esta zona sí es crítica” es el cliente.
+- **Central ≠ VMS ≠ App.** La central recibe solo alarma con sector, no video, no avisa a la app. El VMS es local y lo ve el cliente. La app es el push al celular del sereno. No confundir los tres en la defensa.
+- **LU nunca habla con la central.** En 1.5, 3.4 y 5.1 LU es C solo para que la app diga el mismo sector que GN le dijo a la central. El único interlocutor con la central es GN.
+- **GN no configura la app.** En 3.2 GN es C para que la app diga lo mismo que la central va a recibir. Quien configura la app es LU.
+- **1.1:** la A es GE, no RZ, porque el criterio es "zonas críticas validadas por el cliente". GS ejecuta, pero quien puede decir "esta zona sí es crítica" es el cliente.
+- **1.1 vs 1.2:** en 1.1 todavía no se decide cantidad de cámaras. En 1.1 GN solo opina sobre zonas. La cantidad (cuántas cámaras/sensores, de qué tipo, dónde) se decide en 1.2, donde GN es R y LU es C. En 1.1 LU es I porque necesita el resultado para 1.4 (licencias) y 3.1/3.2 (VMS/app), pero no opina sobre zonas.
 - **1.7, 5.2, 6.1 y 6.3:** la A es GE porque son los 4 actos formales del proyecto: aprobar ingeniería y gasto, recibir el sistema, aprobar el plan y cerrar. En todo lo demás, la A es RZ para que no haya dos aprobadores.
 - **2.1:** hay 2 R porque el trabajo es doble: PR entrega, RZ controla contra la orden de compra. La A sigue siendo una sola: RZ.
 - **2.2, 2.3 y 2.4:** hay 2 R porque CU ejecuta la obra y GS supervisa. GS no está al 100 % en la zanja, está en supervisión parcial, por eso no es sobreasignación aunque aparezca como R en 3 paquetes seguidos. Ver sección 4.
