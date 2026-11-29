@@ -1,186 +1,207 @@
-# 👥 Matriz RACI — Versión probable
-## Sistema integrado de detección de intrusiones y videovigilancia perimetral · Equipo 4 · Gestión de Proyectos · FIUNER
+# 👥 Matriz RACI
 
-> **Base:** EDT de 26 paquetes, **858 h**, **48 días hábiles, 01/03/2027 a 10/05/2027**, y roles de la Tarea 2.
-> **Regla:** **R** = Responsable (ejecuta) · **A** = Aprobador (único por paquete, responde por el resultado) · **C** = Consultado (se le pregunta antes) · **I** = Informado (se le avisa después) · **R/A** = ejecuta y aprueba (solo en gestión) · **—** = sin participación.
-> **Verificación:** cada fila tiene exactamente **1 A** y al menos **1 R**.
+> **R** = Responsable (ejecuta) · **A** = Aprobador (único por paquete) · **C** = Consultado · **I** = Informado  
+> Los roles se basan en la estructura de la Tarea 2 y los paquetes corresponden a los 26 paquetes de la EDT de la Tarea 3.
 
-## 0. Modelo que hay que entender antes de leer la matriz: Central / VMS / App NO son lo mismo
+## Roles del proyecto y personas
 
-En el mercado existe el modelo "central mirando cámaras 24/7". **Este proyecto NO usa ese modelo.** En este proyecto el flujo es en paralelo, no en cadena.
+El proyecto opera como una **empresa integradora de tecnología y seguridad electrónica**: el equipo diseña la ingeniería, gestiona las compras, dirige y controla a los contratistas, configura y calibra los sistemas y conduce las pruebas y la transferencia al cliente. El zanjeo, la fabricación de sensores y la programación del software enlatado corresponden a actores externos.
 
-```
-Sensor detecta intrusión en Sector 3
-        |
-        v
-  Sistema local (panel / VMS)
-        |
-        +------> 1) A CENTRAL: "Alarma Sector 3"
-        |        Central llama al sereno / manda patrulla
-        |
-        +------> 2) A APP: push "Intrusión Sector 3"
-        |        Sereno abre la app y ve la cámara de ese sector (desde VMS local)
-        |
-        +------> 3) A VMS: graba y muestra en vivo
-                 Sereno en garita ve todas las cámaras
-```
+Por su tipo, es una organización **basada en proyectos**; por su estructura, es **matricial fuerte**. Los integrantes pertenecen a áreas de la empresa y se asignan a la obra; el líder tiene autoridad sobre los recursos asignados, que entre tareas pueden atender otros proyectos.
 
-La central y la app **no se hablan entre sí**. Las dos reciben del mismo sistema local, por caminos separados. Por eso son redundantes: si al sereno se le apaga el celular, igual la central llama. Si la central tarda, igual al sereno ya le sonó la app.
+| Rol / columna | Persona asignada | Responsabilidades principales | Cambio respecto de la Tarea 2 |
+|---|---|---|---|
+| **LP — Líder de proyecto** | Renzo | Planificación y línea base, compras y proveedores, seguimiento semanal, control de cambios (Nivel 3) e interlocución con la gerencia del cliente. | Sin cambios. |
+| **INF — Infraestructura y redes** | Gabriel S. | Relevamiento, ingeniería de red y energía, contratación y supervisión de la cuadrilla, rack, UPS, conexionado y planos. | Sin cambios en el rol; la supervisión de la cuadrilla (2 h diarias) ahora figura con horas propias. |
+| **SIS — Sistemas, software y documentación** | Lucía | Licencias y activación del software enlatado, aplicación y perfiles, manuales, capacitación y consolidación de la documentación del proyecto. | Ajustado: suma la consolidación de documentos de ingeniería y el traspaso de licencias y soporte para equilibrar la carga. |
+| **DET — Detección, calibración y enlace** | Gabriel N. | Diseño de detección y cobertura, coordinación técnica con la central, calibración, pruebas de punta a punta y simulacro. | Se unificó el nombre del rol; en la Tarea 2 también aparecía como «calibración y seguridad». |
+| **GER — Sponsor / gerencia del cliente** | Lic. Carlos Arismendi, director de seguridad del cliente | Aprueba los compromisos contractuales: plan (6.1), ingeniería y compras (1.7) y acta de recepción (5.2). Es consultado en zonas críticas, perfiles de usuario y simulacro. | Actor externo incorporado a la matriz. |
+| **CUA — Cuadrilla de obra** | Capataz y cuatro operarios del contratista | Ejecuta zanjeo, cableado y montaje (2.2 a 2.4). El capataz recibe las órdenes de Gabriel S. y responde por los plazos. | Actor externo incorporado a la matriz. |
+| **PSW — Proveedor del software** | Ingeniero de soporte técnico del proveedor | Soporte de la plataforma enlatada. Consultado en licencias (1.4), activación (3.1) y manuales (4.2); informado en compras y en el traspaso de soporte. | Actor externo incorporado a la matriz. |
+| **PHW — Proveedor de hardware** | Responsable de logística y despacho del proveedor | Cadena de suministro. Consultado en ingeniería de energía (1.3) y recepción de equipos (2.1); informado de órdenes de compra y garantía. | Actor externo incorporado a la matriz. |
+| **CEN — Central de monitoreo** | Jefe de operaciones de la central | Coordinación del enlace. Consultado en el protocolo (1.5), pruebas de punta a punta (3.4) y simulacro (5.1). | Actor externo incorporado a la matriz. |
+| **USR — Usuarios del cliente** | Sereno y personal de administración del cliente | Consultados en zonas críticas, perfiles, manuales y simulacro; informados de la capacitación. | Actores externos incorporados a la matriz. |
 
-| | ¿Quién lo opera? | ¿Qué recibe? | ¿Ve video? | ¿Avisa a la app? |
-|---|---|---|---|---|
-| **Central de monitoreo (CE)** | Empresa externa 24/7, contratada y pagada por el cliente | Solo señal de alarma con sector | **No** | **No** |
-| **VMS** | Cliente, en local (NVR/PC en la concesionaria) | Todas las cámaras, grabación 30 días | **Sí, todo** | No, es local |
-| **App** | Sereno / encargados en el celular | Push con sector + acceso a cámara de ese sector | Solo la cámara del evento, cuando lo abre | Es la que recibe, no la que manda |
+Los cuatro roles internos mantienen una dedicación del **100 % durante los días en que trabajan en el proyecto**. Los actores externos participan según el régimen de cada paquete: la cuadrilla trabaja 8 h diarias durante la Fase 2; el sponsor tiene disponibilidad ejecutiva; el proveedor de software interviene a demanda; el proveedor de hardware coordina entregas; la central actúa como enlace técnico y los usuarios participan según el cronograma.
 
-> **Por eso en la RACI:** GN es el único que habla con la central (1.5, 3.4, 5.1). LU es la que configura VMS y app (3.1, 3.2). En 1.5, 3.4 y 5.1 LU es solo C para que la app diga el mismo sector que GN le dijo a la central, no porque LU hable con la central.
+No se incorporan roles Scrum (Product Owner o Scrum Master): la Tarea 2 definió un ciclo híbrido sin esos roles. El cliente valida por hitos y la fase iterativa de calibración es conducida por DET. En esa fase, el líder actúa como líder servicial y remueve impedimentos con la central y el proveedor del software.
 
-## 1. Roles del proyecto y personas
+## Matriz
 
-Los roles vienen de la Tarea 2, sin cambios de personas. Solo se precisa el alcance para que la RACI no deje huecos. El círculo de gobierno verde no es gente nueva que hay que contratar: es la Gerencia del cliente haciendo de Comité de Dirección, y Renzo absorbiendo las funciones de PMO en 6.1 y 6.2 porque la integradora es de 4 personas.
+Columnas: **LP** Renzo · **INF** Gabriel S. · **SIS** Lucía · **DET** Gabriel N. · **GER** sponsor · **CUA** cuadrilla · **PSW** proveedor del software · **PHW** proveedor de hardware · **CEN** central de monitoreo · **USR** usuarios.  
+**Esf. (h)** corresponde a las horas de esfuerzo de la Tarea 3; en los paquetes 2.2 a 2.4 se consideran las horas de la cuadrilla.
 
-| Código | Rol | Persona | Círculo | Alcance en este proyecto | Cambio respecto de la Tarea 2 |
-|---|---|---|---|---|---|
-| **RZ** | Director de Proyecto / Gestión y Compras | Renzo Grilletti | Azul — Equipo | Plan, línea base, presupuesto, compras, seguimiento, cambios Nivel 1 y 2, cierre. Único A de la mayoría de los paquetes técnicos. | Sin cambios. Se explicita que absorbe funciones de PMO. |
-| **GS** | Infraestructura Física y Redes | Gabriel Ivan Sosa Capelli | Azul — Equipo | Relevamiento, ingeniería de red, pliego de cuadrilla, supervisión de obra, rack/UPS, conexionado, planos conforme a obra. | Sin cambios. Se aclara que en 2.2-2.4 es supervisión parcial, no ejecución 100 %. |
-| **LU** | Sistemas Lógicos y Software | Lucia Urrestarazu | Azul — Equipo | Licencias VMS/app, instalación VMS, configuración de app y perfiles, manuales, capacitación. Enlace con proveedor de software. **No coordina, no negocia ni prueba con la central.** | Sin cambios. Se aclara que su C en 1.5, 3.4 y 5.1 es solo por coherencia app vs central, no por interlocución. |
-| **GN** | Detección, Calibración y Enlace | Gabriel Eduardo Nuñez | Azul — Equipo | Diseño de detección, **único interlocutor con la central**, calibración, integración, observación 7 días, simulacro. Asegura que a la central le llegue la alarma con sector en ≤ 30 s. | Sin cambios. Se aclara que es el único que habla con la central. |
-| **GE** | Gerencia de la concesionaria — Sponsor / Comité de Dirección | Gerencia cliente | Verde — Gobierno | Aprueba ingeniería (Hito 1), zonas críticas (1.1), plan (6.1) y recepción definitiva (Hito 4). Aprueba cambios Nivel 3. | Sin cambios. Se la nombra como órgano de gobierno, no como un comité nuevo. |
-| **CU** | Cuadrilla externa de obra | Cuadrilla contratada (4 operarios) | Amarillo — Externo | Ejecuta zanjeo, cableado y montaje de postes/cámaras/sensores según pliego. | Sin cambios. |
-| **CE** | Central de monitoreo | Central tercerizada, contratada y pagada por el cliente | Amarillo — Externo | **Recibe solo señal de alarma con sector, no video.** No mira cámaras, no recibe VMS, no avisa a la app. Acuerda protocolo, participa en pruebas 1.5, 3.4 y 5.1. Cuando recibe alarma, llama al sereno / manda patrulla según su protocolo. | Sin cambios. Se aclara que no es proveedora de la integradora y que no hace monitoreo de video. |
-| **PR** | Proveedores | Proveedor de hardware + Proveedor habitual de software (VMS/app) | Amarillo — Externo | Entregan equipos y licencias (2.1), dan soporte remoto en 3.1 y consultas de calibración. No desarrollan software. El VMS/app son licenciados de este proveedor, no de la central. | Sin cambios. Se unifican en una sola columna para que la matriz sea legible. |
-| **US** | Usuarios finales | Sereno, Administración y Gerencia usuaria | Amarillo — Externo | Usan el sistema: ven VMS, reciben app, asisten a capacitación, participan en simulacro. | Sin cambios. |
+| ID (EDT) | Paquete de trabajo | Esf. (h) | LP | INF | SIS | DET | GER | CUA | PSW | PHW | CEN | USR | 1 A / ≥1 R |
+|---|---|---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| 1.1 | Relevamiento del predio y zonas críticas | 16 | A | R | I | R | C | — | — | — | — | C | ✓ |
+| 1.2 | Diseño de detección y cobertura de cámaras | 24 | A | C | C | R | I | — | — | — | — | — | ✓ |
+| 1.3 | Ingeniería de red, canalizaciones y energía | 24 | A | R | C | C | — | — | — | C | — | — | ✓ |
+| 1.4 | Confirmación de versión y compra de licencias | 8 | A | I | R | C | — | — | C | — | — | — | ✓ |
+| 1.5 | Coordinación técnica con la central de monitoreo | 8 | A | — | C | R | I | — | — | — | C | — | ✓ |
+| 1.6 | Pliego de montaje y contratación de la cuadrilla | 16 | A | R | — | I | — | C | — | — | — | — | ✓ |
+| 1.7 | Presupuesto final, aprobación y órdenes de compra | 16 | R | C | R | C | A | — | I | I | — | — | ✓ |
+| 2.1 | Recepción de equipos y licencias | 16 | R | A | I | I | — | — | I | C | — | — | ✓ |
+| 2.2 | Zanjeo y canalizaciones | 192 | I | A | — | — | — | R | — | — | — | — | ✓ |
+| 2.3 | Tendido de cableado exterior | 128 | I | A | — | — | — | R | — | — | — | — | ✓ |
+| 2.4 | Postes y montaje de cámaras y sensores | 160 | I | A | — | C | — | R | — | — | — | — | ✓ |
+| 2.5 | Instalación de rack y UPS | 8 | A | R | C | — | — | — | — | — | — | — | ✓ |
+| 2.6 | Conexionado y prueba de comunicación | 16 | A | R | C | C | I | — | — | — | — | — | ✓ |
+| 3.1 | Instalación y activación del VMS | 16 | I | C | R | A | — | — | C | — | — | — | ✓ |
+| 3.2 | Configuración de app y perfiles de usuario | 16 | I | — | R | A | C | — | — | — | — | C | ✓ |
+| 3.3 | Calibración de sensores en sitio | 32 | A | C | I | R | — | — | — | — | — | — | ✓ |
+| 3.4 | Integración y pruebas con la central | 16 | A | — | C | R | I | — | — | — | C | — | ✓ |
+| 3.5 | Observación de 7 días corridos sin falsas alarmas | 10 | A | — | I | R | I | — | — | — | I | — | ✓ |
+| 4.1 | Planos conforme a obra | 8 | I | R | A | — | I | — | — | — | — | — | ✓ |
+| 4.2 | Manuales de usuario y guía administrativa | 16 | A | C | R | C | — | — | C | — | — | C | ✓ |
+| 4.3 | Capacitación de usuarios | 16 | A | — | R | C | I | — | — | — | — | I | ✓ |
+| 5.1 | Simulacro de intrusión y prueba de autonomía | 16 | A | R | C | R | C | — | — | — | C | C | ✓ |
+| 5.2 | Acta de recepción, garantía y traspaso de soporte | 8 | R | C | R | C | A | — | I | I | I | — | ✓ |
+| 6.1 | Planificación del proyecto | 16 | R | C | C | C | A | — | — | — | — | — | ✓ |
+| 6.2 | Seguimiento y control | 48 | R/A | I | I | I | I | — | — | — | — | — | ✓ |
+| 6.3 | Cierre del proyecto | 8 | R/A | I | I | I | I | — | — | — | — | — | ✓ |
 
-### Organigrama para la RACI
+> ⚠️ **Verificación obligatoria:** los 26 paquetes tienen exactamente **1 A** y al menos **1 R**. Ningún paquete quedó sin Responsable y ningún paquete tiene dos Aprobadores.
 
-```mermaid
-flowchart TD
-    GE["GE · Gerencia cliente<br/>Sponsor / Comité"] --> RZ["RZ · Renzo<br/>Director"]
-    RZ --> GS["GS · Gabriel S.<br/>Infra y Redes"]
-    RZ --> LU["LU · Lucía<br/>Sistemas y Software"]
-    RZ --> GN["GN · Gabriel N.<br/>Detección y Calibración"]
-    RZ -. coordina .-> CU["CU · Cuadrilla"]
-    RZ -. coordina .-> CE["CE · Central"]
-    RZ -. coordina .-> PR["PR · Proveedores"]
-    LU -. capacita .-> US["US · Usuarios"]
-    GN -. único que prueba con .-> CE
-    LU -. configura VMS/app para .-> US
-```
+### Criterio de asignación del Aprobador
 
-## 2. Matriz RACI — 26 paquetes
+Cada entregable tiene un dueño, que aprueba los paquetes que no ejecuta él mismo. Cuando el dueño también es Responsable, aprueba el líder de proyecto. Los tres compromisos contractuales los aprueba la gerencia del cliente.
 
-Lectura rápida: **R** hace, **A** responde y firma, **C** opina antes, **I** se entera después.
+| Entregable | Dueño | Quién aprueba |
+|---|---|---|
+| E1 — Ingeniería de detalle | Líder de proyecto | LP los paquetes 1.1 a 1.6; GER el 1.7 (ingeniería y órdenes de compra). |
+| E2 — Infraestructura física | Infraestructura y redes | INF la obra de la cuadrilla (2.2 a 2.4) y la recepción de equipos (2.1); LP lo que ejecuta INF (2.5 y 2.6). |
+| E3 — Sistema lógico | Detección y calibración | DET la activación del VMS y la app (3.1 y 3.2); LP lo que ejecuta DET (3.3 a 3.5). |
+| E4 — Documentación | Sistemas y documentación | SIS los planos (4.1); LP lo que ejecuta SIS (4.2 y 4.3). |
+| E5 — Recepción | Líder de proyecto | LP el simulacro (5.1); GER el acta de recepción (5.2). |
+| Gestión | Líder de proyecto | GER el plan (6.1); LP el seguimiento y el cierre (R/A). |
 
-| ID | Paquete de trabajo | RZ | GS | LU | GN | GE | CU | CE | PR | US |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 1.1 | Relevamiento del predio y zonas críticas | I | **R** | I | C | **A** | — | — | — | C |
-| 1.2 | Diseño de detección y cobertura de cámaras | **A** | C | C | **R** | I | — | — | — | — |
-| 1.3 | Ingeniería de red, canalizaciones y energía | **A** | **R** | C | C | I | — | — | — | — |
-| 1.4 | Confirmación de versión y compra de licencias | **A** | I | **R** | I | I | — | — | C | — |
-| 1.5 | Coordinación técnica con la central de monitoreo | **A** | I | C | **R** | I | — | C | — | — |
-| 1.6 | Pliego de montaje y contratación de la cuadrilla | **A** | **R** | I | C | I | C | — | I | — |
-| 1.7 | Presupuesto final, aprobación y órdenes de compra | **R** | C | C | C | **A** | I | I | I | — |
-| 2.1 | Recepción de equipos y licencias | **R/A** | I | I | — | I | — | — | **R** | — |
-| 2.2 | Zanjeo y canalizaciones | **A** | **R** | — | — | I | **R** | — | — | — |
-| 2.3 | Tendido de cableado exterior | **A** | **R** | — | — | I | **R** | — | — | — |
-| 2.4 | Postes y montaje de cámaras y sensores | **A** | **R** | — | C | I | **R** | — | — | — |
-| 2.5 | Instalación de rack y UPS | **A** | **R** | C | — | I | — | — | — | — |
-| 2.6 | Conexionado y prueba de comunicación | **A** | **R** | C | C | I | I | — | — | — |
-| 3.1 | Instalación y activación del VMS | **A** | I | **R** | I | I | — | — | C | — |
-| 3.2 | Configuración de app y perfiles de usuario | **A** | — | **R** | C | I | — | — | C | C |
-| 3.3 | Calibración de sensores en sitio | **A** | C | C | **R** | I | — | I | C | I |
-| 3.4 | Integración y pruebas con la central | **A** | I | C | **R** | I | — | C | C | I |
-| 3.5 | Observación de 7 días corridos sin falsas alarmas | **A** | — | I | **R** | I | — | I | — | I |
-| 4.1 | Planos conforme a obra | **A** | **R** | I | C | I | — | — | — | — |
-| 4.2 | Manuales de usuario y guía administrativa | **A** | I | **R** | C | I | — | — | C | C |
-| 4.3 | Capacitación de usuarios | **A** | — | **R** | C | I | — | I | — | I |
-| 5.1 | Simulacro de intrusión y prueba de autonomía | **A** | C | C | **R** | I | — | C | — | C |
-| 5.2 | Acta de recepción, garantía y traspaso de soporte | **R** | C | C | C | **A** | I | I | I | I |
-| 6.1 | Planificación del proyecto | **R** | C | C | C | **A** | — | — | — | — |
-| 6.2 | Seguimiento y control | **R/A** | C | C | C | I | I | I | I | — |
-| 6.3 | Cierre del proyecto | **R** | I | I | I | **A** | I | I | I | — |
+## Análisis de carga de responsabilidades
 
-### Notas de lectura que evitan los errores típicos
-
-- **Central ≠ VMS ≠ App.** La central recibe solo alarma con sector, no video, no avisa a la app. El VMS es local y lo ve el cliente. La app es el push al celular del sereno. No confundir los tres en la defensa.
-- **LU nunca habla con la central.** En 1.5, 3.4 y 5.1 LU es C solo para que la app diga el mismo sector que GN le dijo a la central. El único interlocutor con la central es GN.
-- **GN no configura la app.** En 3.2 GN es C para que la app diga lo mismo que la central va a recibir. Quien configura la app es LU.
-- **1.1:** la A es GE, no RZ, porque el criterio es "zonas críticas validadas por el cliente". GS ejecuta, pero quien puede decir "esta zona sí es crítica" es el cliente.
-- **1.1 vs 1.2:** en 1.1 todavía no se decide cantidad de cámaras. En 1.1 GN solo opina sobre zonas. La cantidad (cuántas cámaras/sensores, de qué tipo, dónde) se decide en 1.2, donde GN es R y LU es C. En 1.1 LU es I porque necesita el resultado para 1.4 (licencias) y 3.1/3.2 (VMS/app), pero no opina sobre zonas.
-- **1.7, 5.2, 6.1 y 6.3:** la A es GE porque son los 4 actos formales del proyecto: aprobar ingeniería y gasto, recibir el sistema, aprobar el plan y cerrar. En todo lo demás, la A es RZ para que no haya dos aprobadores.
-- **2.1:** hay 2 R porque el trabajo es doble: PR entrega, RZ controla contra la orden de compra. La A sigue siendo una sola: RZ.
-- **2.2, 2.3 y 2.4:** hay 2 R porque CU ejecuta la obra y GS supervisa. GS no está al 100 % en la zanja, está en supervisión parcial, por eso no es sobreasignación aunque aparezca como R en 3 paquetes seguidos. Ver sección 4.
-- **2.5:** la R es solo GS. No la hace la cuadrilla. En el documento vf, 2.5 dura **1 día (09/04/27)** y 2.4 dura **5 días (09-15/04/27)**. El solape es solo el **09/04**, no 20-22/04 como decía la versión anterior. Se resuelve porque CU ejecuta 2.4 y GS hace 2.5 en el galpón, con supervisión puntual de 2.4 al inicio y cierre de esa jornada, sin mover fechas.
-- **3.3 y 3.5:** la R es GN aunque LU y PR sean C. La calibración es iterativa y el responsable de decidir si se reinicia el período de 7 días es GN, con aprobación de RZ en 6.2.
-- **3.4 y 5.1:** CE es C, no R ni A, porque la central es tercerizada y pagada por el cliente. La integradora homologa y coordina, no le ordena a la central.
-- **US:** nunca es R ni A. En 4.3 y 5.1 es I/C porque participa, pero quien responde por la capacitación y el simulacro es LU y GN respectivamente.
-
-## 3. Análisis de carga de responsabilidades
-
-Conteo sobre la matriz anterior. R/A cuenta como R y como A a la vez.
-
-| Rol | Como R (ejecuta) | Como A (aprueba) | Total R+A | Lectura |
-|---|:---:|:---:|:---:|---|
-| **RZ Renzo** | 5 | 21 | 26 | Está en todas las filas, pero 21 son como A. Es el cuello de aprobación. No ejecuta obra, ejecuta gestión y compras. |
-| **GS Gabriel S.** | 9 | 0 | 9 | Mayor carga de ejecución. Concentrado en Fase 1 (1.1, 1.3, 1.6) y Fase 2 (2.2-2.6) + 4.1. |
-| **LU Lucía** | 5 | 0 | 5 | Carga equilibrada, concentrada en Fase 1 (1.4) y Fase 3-4 (3.1, 3.2, 4.2, 4.3). |
-| **GN Gabriel N.** | 6 | 0 | 6 | Carga equilibrada, concentrada en Fase 1 (1.2, 1.5) y Fase 3-5 (3.3-3.5, 5.1). |
-| **GE Gerencia** | 0 | 5 | 5 | Solo aprueba los hitos formales. No ejecuta. Correcto para un sponsor. |
-| **CU Cuadrilla** | 3 | 0 | 3 | Solo obra pesada. No participa en ingeniería ni en sistema lógico. |
-| **CE Central** | 0 | 0 | 0 | Nunca R ni A. Es consultada en 1.5, 3.4 y 5.1. Coherente con su rol tercerizado. |
-| **PR Proveedores** | 1 | 0 | 1 | Solo entrega en 2.1. En el resto es C o I. |
-| **US Usuarios** | 0 | 0 | 0 | Nunca R ni A. Participan como C/I en relevamiento, app, manuales, capacitación y simulacro. |
+| Rol | R | A | C | I | R + A | Horas de trabajo |
+|---|---:|---:|---:|---:|---:|---:|
+| LP — Líder de proyecto (Renzo) | 6 | 16 | 0 | 6 | 22 | 100 h |
+| INF — Infraestructura y redes (Gabriel S.) | 7 | 4 | 7 | 3 | 11 | 118 h |
+| SIS — Sistemas, software y documentación (Lucía) | 7 | 1 | 8 | 6 | 8 | 84 h |
+| DET — Detección, calibración y enlace (Gabriel N.) | 7 | 2 | 9 | 4 | 9 | 106 h |
+| GER — Sponsor (gerencia del cliente) | 0 | 3 | 3 | 9 | 3 | — |
+| CUA — Cuadrilla de obra | 3 | 0 | 1 | 0 | 3 | 480 h |
+| PSW — Proveedor del software | 0 | 0 | 3 | 3 | 0 | — |
+| PHW — Proveedor de hardware | 0 | 0 | 2 | 2 | 0 | — |
+| CEN — Central de monitoreo | 0 | 0 | 3 | 2 | 0 | — |
+| USR — Usuarios del cliente | 0 | 0 | 4 | 1 | 0 | — |
 
 ```mermaid
 xychart-beta
-    title "Cantidad de paquetes por rol (R + A)"
-    x-axis ["RZ", "GS", "LU", "GN", "GE", "CU", "PR"]
-    y-axis "Nº de paquetes" 0 --> 26
-    bar [26, 9, 5, 6, 5, 3, 1]
+    title "Cantidad de paquetes por rol y por letra de la matriz"
+    x-axis ["LP", "INF", "SIS", "DET", "GER", "CUA", "PSW", "PHW", "CEN", "USR"]
+    y-axis "Cantidad de paquetes" 0 --> 25
+    bar [22, 11, 8, 9, 3, 3, 0, 0, 0, 0]
 ```
 
-**Diagnóstico:**
+- **El líder concentra las aprobaciones.** Renzo es Aprobador en 16 de los 26 paquetes. En la primera versión aprobaba todo lo interno (23 paquetes). Para evitar un cuello de botella, se delegó la aprobación en el dueño de cada entregable: Gabriel S. aprueba la obra de la cuadrilla y la recepción de equipos; Gabriel N., la activación del software y la app; y Lucía, los planos. Las aprobaciones rutinarias se tratan juntas en la reunión semanal.
+- **La ejecución está pareja.** Los tres responsables técnicos tienen 7 paquetes como Responsable cada uno. Nadie concentra la ejecución.
+- **El conteo de letras no mide el esfuerzo.** Renzo tiene más letras (R + A = 22), pero aprobar un paquete lleva minutos. En horas, la carga de los integrantes internos queda entre 84 y 118 horas durante el proyecto; por eso el análisis de dedicación considera horas por día y no solo la cantidad de letras.
+- **Lucía tenía la menor carga.** Con 72 horas era la menos ocupada y no tenía tareas durante todo el período de calibración. Se le asignó la consolidación del documento de ingeniería (1.7) y el traspaso de licencias y soporte del software (5.2), tareas coherentes con su rol. Pasó a 84 horas.
+- **Los actores externos tienen responsabilidades delimitadas.** La gerencia aprueba solo los tres compromisos contractuales y está informada en los hitos. La cuadrilla es Responsable de la obra pesada. Los proveedores, la central y los usuarios no ejecutan ni aprueban: se los consulta donde su conocimiento modifica el resultado.
 
-- **RZ no está sobrecargado de ejecución, está sobrecargado de aprobación.** 21 A significa que si RZ se enferma o no responde, se frenan 21 paquetes. Mitigación: en 6.2 se define que los A de paquetes no críticos (por ejemplo 4.2 Manuales) pueden ser aprobados por RZ en la reunión semanal sin esperar un acta formal, mientras que los A de Hitos (1.7, 5.2, 6.1, 6.3) sí requieren firma de GE.
-- **GS es el único con riesgo de cuello de botella físico.** Tiene 9 R y 5 de ellos son seguidos en Fase 2. Se equilibra porque en 2.2-2.4 la ejecución real es de CU y GS solo supervisa. Si GS hiciera la zanja él solo, sería inviable. En el vf, 2.5 es de 1 día (09/04), no de 3, por lo que su carga en esa semana es menor que en la versión anterior.
-- **LU y GN están equilibrados.** Ninguno supera 6 R y sus paquetes no se solapan: LU hace 3.1-3.2 el 12-15/04 y GN hace 3.3 el 20-23/04, que es secuencial, no paralelo. En el vf, 3.3 dura 4 días (20-23/04), no 6.
-- **Nadie queda sin trabajo relevante.** Los 4 integrantes tienen entre 5 y 9 R, que es lo que pide la consigna para un equipo de 4.
+## Asignación y dedicación
 
-## 4. Asignación y dedicación
+Cada integrante interno trabaja al **100 % (8 horas)** los días en que tiene tareas del proyecto. Para detectar sobreasignaciones se sumaron, día por día, las asignaciones de cada persona según el cronograma de la Tarea 3. Se agregó además la supervisión de Gabriel S. sobre la cuadrilla: aproximadamente 2 horas diarias, 30 horas en total.
 
-Supuesto de la Tarea 3: integradora al 100 % (8 h/día, lunes a viernes), cuadrilla al 100 % en obra, 6.2 y 3.5 con dedicación parcial. La tabla usa ese supuesto y verifica que nadie supere el 100 % en el mismo período.
+| Integrante | Rol | Dedicación en días con tareas | Período | Paquetes | Carga promedio | Pico diario | ¿Sobreasignado? | Observaciones |
+|---|---|---:|---|---|---:|---:|:---:|---|
+| Renzo | LP | 100 % | Ingeniería (01/03 a 12/03) | 1.7, 6.1, 6.2 | 51 % | 113 % | Sí | Sobreasignado el 11/03 y 12/03: aprobación y órdenes de compra (1.7) más 1 h diaria de seguimiento (6.2). |
+| Renzo | LP | 100 % | Montaje (15/03 a 20/04) | 2.1, 6.2 | 22 % | 26 % | No | Carga dentro de la capacidad. |
+| Renzo | LP | 100 % | Calibración (21/04 a 05/05) | 6.2 | 13 % | 13 % | No | Carga dentro de la capacidad. |
+| Renzo | LP | 100 % | Cierre (06/05 a 11/05) | 5.2, 6.2, 6.3 | 60 % | 113 % | Sí | Sobreasignado el 10/05: acta de recepción (5.2) más seguimiento (6.2). |
+| Gabriel S. | INF | 100 % | Ingeniería (01/03 a 12/03) | 1.1, 1.3, 1.6 | 60 % | 100 % | No | Carga dentro de la capacidad. |
+| Gabriel S. | INF | 100 % | Montaje (15/03 a 20/04) | 2.2, 2.3, 2.4, 2.5, 2.6 | 29 % | 125 % | Sí | Sobreasignado el 12/04: instalación de rack y UPS (2.5) mientras supervisa a la cuadrilla (2 h diarias). |
+| Gabriel S. | INF | 100 % | Calibración (21/04 a 05/05) | 4.1 | 9 % | 100 % | No | Carga dentro de la capacidad. |
+| Gabriel S. | INF | 100 % | Cierre (06/05 a 11/05) | 5.1 | 25 % | 100 % | No | Carga dentro de la capacidad. |
+| Lucía | SIS | 100 % | Ingeniería (01/03 a 12/03) | 1.4 | 10 % | 100 % | No | Una sola tarea en la fase (1.4): subutilizada. |
+| Lucía | SIS | 100 % | Montaje (15/03 a 20/04) | 3.1, 3.2, 4.2 | 26 % | 100 % | No | Carga dentro de la capacidad. |
+| Lucía | SIS | 100 % | Calibración (21/04 a 05/05) | — | 0 % | 0 % | No | Sin tareas en el período: atiende otras obras de la empresa. |
+| Lucía | SIS | 100 % | Cierre (06/05 a 11/05) | 4.3 | 50 % | 100 % | No | Carga dentro de la capacidad. |
+| Gabriel N. | DET | 100 % | Ingeniería (01/03 a 12/03) | 1.1, 1.2, 1.5 | 50 % | 100 % | No | Carga dentro de la capacidad. |
+| Gabriel N. | DET | 100 % | Montaje (15/03 a 20/04) | — | 0 % | 0 % | No | Sin tareas: espera el montaje para calibrar y atiende otras obras de la empresa. |
+| Gabriel N. | DET | 100 % | Calibración (21/04 a 05/05) | 3.3, 3.4, 3.5 | 66 % | 100 % | No | Carga dentro de la capacidad. |
+| Gabriel N. | DET | 100 % | Cierre (06/05 a 11/05) | 5.1 | 25 % | 100 % | No | Carga dentro de la capacidad. |
 
-| Integrante | Rol | Dedicación | Período | Total del período | ¿Sobreasignado? | Observaciones |
-|---|---|:---:|---|---|:---:|---|
-| Renzo | Director / Gestión y Compras | 100 % en 6.1, 1.7, 2.1, 5.2, 6.3 · **13 % en 6.2** (48 h en 45 días, ~1 h/día) | 01/03-10/05/2027 | 100 % | No | En 6.2 no está al 100 % todos los días, es ~1 h/día de seguimiento + coordinación. Por eso puede ser R en 1.7 y 2.1 sin superponerse. Dato del vf, §3.7. |
-| Gabriel S. | Infra y Redes | 100 % en 1.1, 1.3, 1.6, 2.5, 2.6, 4.1 · 30 % supervisión en 2.2-2.4 | 03/03-20/04/2027 | 100 % | No, con aclaración | **Solape real en vf: solo 09/04** (2.4: 09-15/04, 2.5: 09/04, 1 día). No es sobreasignación porque en 2.4 la ejecución es de CU y GS solo supervisa puntualmente, y en 2.5 ejecuta en el galpón. La versión anterior decía 20-22/04, que era del cronograma viejo. |
-| Lucía | Sistemas y Software | 100 % en 1.4, 3.1, 3.2, 4.2, 4.3 | 09/03-06/05/2027 (intermitente) | 100 % | No | Fechas vf: 1.4 el 09/03, 3.1 el 12-13/04, 3.2 el 14-15/04, 4.2 el 16-19/04, 4.3 el 05-06/05. No se solapa con GN. |
-| Gabriel N. | Detección y Calibración | 100 % en 1.2, 1.5, 3.3, 3.4, 5.1 · 25 % en 3.5 (registro diario, 10 h en 5 días hábiles) | 04/03-05/05/2027 | 100 % | No | Fechas vf: 3.3 el 20-23/04 (4 días), 3.4 el 26-27/04, 3.5 el 28/04-04/05 (7 corridos, 5 hábiles), 5.1 el 05/05. En 3.5 no está 8 h/día en el predio, es registro diario. |
-| Cuadrilla (4 operarios) | Obra externa | 100 % en 2.2, 2.3, 2.4 | 15/03-15/04/2027 | 100 % | No | Fechas vf: 2.2 el 15-22/03, 2.3 el 23-30/03, 2.4 el 09-15/04. Cada operario al 100 % en su tramo. No participa fuera de Fase 2. |
-| Gerencia cliente | Sponsor | 10 % (hitos y aprobaciones) | 03/03, 12/03, 07/05, 10/05/2027 | 10 % | No | Fechas vf: 1.1 el 03/03, Hito 1 el 12/03, 5.2/Hito 4 el 07/05, 6.3 el 10/05. Solo se la convoca para 1.1, 1.7, 5.2, 6.1 y 6.3. |
+**Lectura de la dedicación.** Las cargas promedio son bajas: entre el 19 % (Lucía) y el 31 % (Gabriel S.) del período del proyecto. Esto no significa que sobre gente, sino que el proyecto no ocupa a nadie de forma exclusiva: cada integrante trabaja a tiempo completo en sus paquetes y, entre una tarea y otra, atiende otras obras de la empresa. Es lo esperable en una organización matricial. Lo relevante para el cronograma son los picos: se detectaron tres días por encima del 100 % (Renzo dos veces y Gabriel S. una vez).
 
-> **Regla aplicada:** se suma la dedicación de cada integrante en la misma semana. Si GS estuviera al 100 % en 2.4 y al 100 % en 2.5 a la vez, daría 200 % y habría que mover 2.5. Como en 2.4 es supervisión puntual y en 2.5 es 1 solo día (09/04), la suma no supera el 100 % y no se mueve ninguna fecha.
+## Ajustes al cronograma
 
-## 5. Ajustes al cronograma
+| ID (EDT) | Duración original (d) | Duración ajustada (d) | Motivo del ajuste |
+|---|---:|---:|---|
+| 1.7 | 2 | 2 | Renzo llegaba al 113 % (presupuesto y órdenes de compra más seguimiento diario). Lucía consolida el documento de ingeniería (8 h) y Renzo realiza presupuesto y órdenes de compra (8 h). Sin el reparto, el paquete pasaba a 3 días y atrasaba el camino crítico. |
+| 5.2 | 1 | 1 | Mismo caso el 10/05. Lucía realiza el traspaso de licencias y soporte del software (4 h) y Renzo el acta y la garantía (4 h). Sin el reparto, pasaba a 2 días. |
+| 2.5 | 1 | 2 | Gabriel S. llegaba al 125 % porque supervisa el montaje de la cuadrilla (2 h por día). Con 6 h disponibles, el rack y la UPS llevan 2 días. Tiene 4 días de holgura, por lo que no mueve la fecha de fin. |
+| 3.1, 3.2 y 4.2 | 2, 2 y 2 | 2, 2 y 2 | Sin cambio de duración: empiezan uno a tres días después porque dependen de 2.5. Lo absorben con su holgura (quedan con 5, 5 y 10 días). |
+| 2.2, 2.3 y 2.4 | 6, 4 y 5 | 6, 4 y 5 | Sin cambio de duración. La supervisión de Gabriel S. pasa a figurar como horas propias (30 h) dentro de estos paquetes. |
+| 6.2 | 45 | 45 | Sin cambio: una hora diaria de Renzo. Se tuvo en cuenta al sumar su carga en 1.7 y 5.2. |
 
-| ID | Duración original (d) | Duración ajustada (d) | Motivo del ajuste |
-|---|:---:|:---:|---|
-| 2.4 | 5 | 5 | Sin cambio. Fechas vf: 09-15/04/27. Se aclara en RACI que CU ejecuta y GS supervisa. |
-| 2.5 | **1** | **1** | **Corregido.** En vf dura 1 día, **09/04/27**, no 3 días. Se mantiene esa fecha porque depende solo de 2.1, no de 2.4. |
-| 2.2, 2.3 | 6, 4 | 6, 4 | Sin cambio. Fechas vf: 2.2 el 15-22/03, 2.3 el 23-30/03. Misma aclaración que 2.4. |
-| 6.2 | **45** | **45** | **Corregido.** En vf dura 45 días (03/03-07/05/27), no 54. Se precisa dedicación de RZ al **13 % (48 h en 45 días)** para que no parezca que está al 100 % durante 45 días seguidos. |
-| Resto | — | — | Sin cambios. Ningún ajuste cambia la secuencia ni el camino crítico. |
+### Comparación de escenarios
 
-**Camino crítico sin cambios en secuencia:** 6.1 → 1.1 → 1.3 → 1.6 → 1.7 → 2.1 → 2.4 → 2.6 → 3.3 → 3.4 → 3.5 → 4.3 → 5.2 → 6.3. **Duración total corregida: 48 días hábiles, 01/03/2027 a 10/05/2027** (Hitos: H1 12/03, H2 19/04, H3 04/05, H4 07/05).
+| Escenario | Duración | Fecha de fin | Esfuerzo del equipo | Días sobreasignados |
+|---|---:|---|---:|---|
+| Tarea 3 (sin revisar la dedicación) | 48 días | 10/05/2027 | 378 h | No detectados (sin descontar Jueves Santo). |
+| Dedicación real, sin reasignar | 50 días | 13/05/2027 | 408 h | Se corrigen alargando 1.7 y 5.2 (camino crítico). |
+| Dedicación real, con reasignación (adoptado) | 48 días | 11/05/2027 | 408 h | Ninguno. |
 
-**Conclusión:** la RACI no obliga a mover el cronograma. Solo obliga a precisar que en Fase 2 la ejecución es de la cuadrilla y la supervisión es parcial, y que la aprobación de RZ se concentra en la reunión semanal de 6.2 para no frenar la obra.
+**Resultado.** La secuencia y el camino crítico no cambian y el proyecto mantiene sus 48 días hábiles. Se agregó el feriado de Jueves Santo (25/03), que la Tarea 3 no había descontado y que cae durante la espera de los equipos (camino crítico): la fecha de fin pasa del 10 al 11 de mayo de 2027. El esfuerzo del equipo sube de 378 a 408 horas porque la supervisión de la cuadrilla ahora figura con horas propias; el total del proyecto pasa de 858 a 888 horas. Como la red no cambió, la red de tareas y el camino crítico de la Tarea 3 siguen vigentes. Se actualizan las fechas a partir del 25/03 y, en particular, las de 2.5 (12/04 a 13/04), 3.1 (14/04 a 15/04), 3.2 (16/04 a 19/04) y 4.2 (20/04 a 21/04).
+
+### Calendario real: feriados y días corridos
+
+El cronograma se calcula en días hábiles: de lunes a viernes, 8 horas por día. Los fines de semana y los feriados no se trabajan, ni el equipo ni la cuadrilla.
+
+| Fecha | Feriado | ¿Cae en día hábil? | Qué tarea interrumpe | En la Tarea 3 |
+|---|---|:---:|---|---|
+| Miércoles 24/03 | Día de la Memoria por la Verdad y la Justicia | Sí | Recepción de equipos (2.1, crítica) y cableado (2.3). | Ya descontado. |
+| Jueves 25/03 | Jueves Santo (día no laborable) | Sí | Recepción de equipos (2.1, crítica) y cableado (2.3). | No estaba: se agrega ahora. |
+| Viernes 26/03 | Viernes Santo | Sí | Recepción de equipos (2.1, crítica) y cableado (2.3). | Ya descontado. |
+| Viernes 02/04 | Día del Veterano y de los Caídos en la Guerra de Malvinas | Sí | Recepción de equipos (2.1, crítica). | Ya descontado. |
+| Sábado 01/05 | Día del Trabajador | No, cae sábado | Ninguna. | Sin efecto. |
+| Martes 25/05 | Revolución de Mayo | Sí | Ninguna: el proyecto termina antes. | Sin efecto. |
+
+**Días hábiles y días corridos.** Todas las tareas se cuentan en días hábiles, salvo el período de observación (3.5): el sistema queda funcionando las 24 horas, todos los días, y los 7 días sin falsas alarmas son corridos, fin de semana incluido (del 29/04 al 05/05). El control lo hace Gabriel N. en forma remota, unas 2 horas por día hábil.
+
+| Plazo del proyecto (01/03 al 11/05/2027) | Días |
+|---|---:|
+| Días hábiles de trabajo | 48 |
+| Fines de semana | 20 |
+| Feriados en día laborable (24, 25 y 26/03 y 02/04) | 4 |
+| **Total en días corridos** | **72** |
+
+**Efecto del calendario.** Los feriados no cambian la cantidad de días de trabajo (48), pero alargan el plazo calendario. Respecto de la Tarea 3, el Jueves Santo agrega un día: la entrega pasa del 10 al 11 de mayo y el plazo, de 71 a 72 días corridos.
+
+### Reserva de contingencia
+
+Las 888 horas y los 48 días son la estimación más probable: el promedio de Delphi, confirmado con PERT. No incluyen margen para riesgos. Por eso se agrega una reserva de contingencia explícita, separada de las tareas y administrada por el líder de proyecto. Se usa solo si se concreta alguno de los riesgos identificados.
+
+| Reserva | Cuánto | Riesgos que cubre | Resultado |
+|---|---|---|---|
+| Esfuerzo | 10 % del total: 90 h | Un tercer ciclo de calibración, retrabajos de obra por lluvia y demoras en la activación del software. | 888 h estimadas + 90 h de reserva = **978 h presupuestadas**. |
+| Plazo | 5 días hábiles al final del proyecto | Variación en la entrega de los proveedores (PERT: ± 2,7 días) y una falsa alarma que reinicie los 7 días de observación. | Plan de trabajo: fin el 11/05/2027. Fecha comprometida con el cliente: **18/05/2027**. |
+
+La reserva no se reparte entre las tareas, porque así se consume sin que nadie lo note. El equipo planifica con las fechas del cronograma y la reserva queda al final, entre la fecha planificada y la comprometida. Si el líder la usa, lo registra en el seguimiento semanal (6.2) e informa al sponsor.
+
+**Riesgo que queda.** Renzo sigue siendo el recurso más crítico: es Responsable del primer y del último paquete del camino crítico. Si no puede trabajar esos días, el plan se atrasa. Lucía queda como respaldo para la documentación y el seguimiento semanal.
+
+## Conclusiones y articulación con la Tarea 5
+
+- **Rendición de cuentas clara.** Con un único Aprobador por paquete no hay dudas sobre quién responde ante el cliente por cada resultado, y el líder ya no concentra todas las aprobaciones.
+- **Base del plan de comunicaciones.** Las columnas C e I de la matriz indican a quién consultar o informar en cada paquete. De ahí surgen los ritmos de comunicación de la Tarea 5: reunión diaria de 15 minutos en obra entre Gabriel S. y el capataz durante la Fase 2, reunión semanal de 45 minutos del equipo e informe quincenal al sponsor.
+- **Base del análisis de interesados.** Los actores externos tienen una persona concreta y un grado de participación definido. Involucrar desde el inicio al sponsor y a los usuarios del cliente ayuda a que la recepción final sea un trámite y no una negociación.
+
+## Referencias
+
+- Apuntes de la cátedra: Recursos Humanos (organizaciones, roles y responsabilidades, matriz RACI, líder servicial y equipos Scrum), Interesados y Comunicación; Mapa conceptual de la Unidad III.
+- Planilla de referencia de la cátedra: RACI, recursos y replanificación (Sistema de Gestión de Turnos Médicos).
+- Ejemplo de lista de roles de un proyecto.
+- Asana, «Matriz RACI» y «Roles y responsabilidades».
+- Atlassian, «Scrum de scrums».
+- Plantilla del repositorio del proyecto: `docs/03-raci/matriz-raci.md`.
 
 ---
 
 *Área de Posgrado · Gestión de Proyectos · Especializaciones FIUNER · 2026*
-
----
-
-### Fe de erratas — corrección al documento vf
-
-La primera versión de este RACI usó por error el cronograma viejo (1058 h / 58 días / cierre 24/05, 2.5 de 3 días, 6.2 de 54 días al 50 %, 3.5 del 12-18/05, 4.3 del 19-20/05). Los valores correctos, del documento **Tarea3_EDT_y_estimaciones_G4_vf.docx**, son: **858 h, 48 días hábiles, 01/03 a 10/05/2027, 2.5 de 1 día (09/04), 6.2 de 45 días al 13 % (48 h), 3.5 del 28/04 al 04/05, 4.3 del 05-06/05, 5.2 el 07/05 y 6.3 el 10/05**. La matriz RACI en sí (quién es R/A/C/I en cada paquete) no cambia, porque no depende de las fechas, solo los datos de duración, dedicación y cronograma de las secciones 4 y 5.
