@@ -33,7 +33,7 @@ Columnas: **LP** Renzo · **INF** Gabriel S. · **SIS** Lucía · **DET** Gabrie
 
 | ID (EDT) | Paquete de trabajo | Esf. (h) | LP | INF | SIS | DET | GER | CUA | PSW | PHW | CEN | USR | 1 A / ≥1 R |
 |---|---|---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 1.1 | Relevamiento del predio y zonas críticas | 16 | A | R | I | R | C | — | — | — | — | C | ✓ |
+| 1.1 | Relevamiento del predio y zonas críticas | 16 | A | R | I | C | C | — | — | — | — | C | ✓ |
 | 1.2 | Diseño de detección y cobertura de cámaras | 24 | A | C | C | R | I | — | — | — | — | — | ✓ |
 | 1.3 | Ingeniería de red, canalizaciones y energía | 24 | A | R | C | C | — | — | — | C | — | — | ✓ |
 | 1.4 | Confirmación de versión y compra de licencias | 8 | A | I | R | C | — | — | C | — | — | — | ✓ |
