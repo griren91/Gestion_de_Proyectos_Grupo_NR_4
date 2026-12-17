@@ -1,69 +1,156 @@
 # 📣 Plan de Comunicaciones (Parte B)
 
-> Este plan se basa en las necesidades de información identificadas en `registro-interesados.md` y en las responsabilidades definidas en `matriz-raci.md`. Cada comunicación tiene un responsable, receptores, canal y frecuencia o condición de activación.
+> Basado en la Tarea 5 – Comunicaciones, Métricas e Indicadores (Equipo 4). Se conserva la identificación C1–C18, sus responsables, receptores, canales y calendario. Los canales interactivos permiten resolver o decidir; los push envían información; los pull permiten consultarla. Se considera formal una comunicación que deja un registro firmado, una aprobación o una decisión trazable.
 
-## Matriz de comunicaciones
+## 3.1 Qué se comunica
 
-| # | Información | Contenido | Formato | Nivel de detalle | Responsable | Receptores | Canal | Herramienta | Frecuencia |
-|---|-------------|-----------|---------|:----------------:|-------------|------------|-------|-------------|:----------:|
-| 1 | Avance del proyecto | Avance de paquetes EDT, tareas realizadas y pendientes, bloqueos, riesgos, decisiones necesarias y próximos pasos. | Reunión | Alto | Renzo — Líder de proyecto | Equipo interno: Gabriel S., Lucía y Gabriel N. | Interactivo | Reunión presencial o videollamada; cronograma y registro de seguimiento compartidos. | Semanal (45 minutos) |
-| 2 | Estado general | Resumen ejecutivo de avance, hitos, desvíos de plazo y esfuerzo, riesgos relevantes, cambios y decisiones requeridas. | Informe | Bajo | Renzo — Líder de proyecto | Lic. Carlos Arismendi — Sponsor | Push | Informe escrito enviado por correo electrónico; respaldo en el repositorio del proyecto. | Quincenal y ante desvíos que requieran decisión |
-| 3 | Coordinación diaria de obra | Frente de trabajo, actividades del día, planos y especificaciones aplicables, condiciones de acceso y seguridad, avance, impedimentos y prioridades. | Reunión breve | Medio | Gabriel S. — Infraestructura y redes | Capataz y cuatro operarios de la cuadrilla contratista | Interactivo | Reunión presencial en obra; registro de avances e impedimentos en la bitácora. | Diaria durante la Fase 2 (15 minutos) |
-| 4 | Compras, entregas y soporte de proveedores | Órdenes de compra, especificaciones, cantidades, fechas de despacho y recepción, licencias, requisitos de activación, incidencias y garantías. | Correo / llamada / registro de incidencia | Medio | Renzo para compras y proveedores; Lucía para licencias y software | Responsable de logística del proveedor de hardware e ingeniero de soporte del proveedor de software | Push e interactivo | Correo electrónico, órdenes de compra y registro de incidencias; llamada cuando se requiera resolver un bloqueo. | En cada compra, entrega o incidencia; seguimiento hasta el cierre |
-| 5 | Coordinación de integración y validación operativa | Protocolo de comunicación, ventanas de prueba, eventos esperados, resultados de pruebas de punta a punta, falsas alarmas y simulacro. | Reunión técnica / acta de prueba | Alto | Gabriel N. — Detección, calibración y enlace | Jefe de operaciones de la central de monitoreo; Gabriel S. y Lucía cuando corresponda | Interactivo y Push | Reunión o llamada técnica; protocolos, registros de prueba y actas compartidos por el repositorio o correo. | Antes y durante la integración, observación y simulacro |
-| 6 | Requisitos de uso, capacitación y recepción | Zonas críticas, perfiles y permisos, funcionamiento de la aplicación, manuales, capacitación, resultados del simulacro y observaciones de los usuarios. | Consulta / capacitación / acta | Medio | Lucía para documentación y capacitación; Renzo para recepción | Sereno y personal de administración del cliente; sponsor en los hitos de aceptación | Interactivo y Push | Reunión presencial, material de capacitación, manuales y actas de aceptación. | En relevamiento, configuración de perfiles, capacitación, simulacro y recepción |
+| ID | Comunicación | Información y contenido | Formato | Detalle | Formal |
+|---|---|---|---|:---:|:---:|
+| C1 | Reunión de inicio | Plan aprobado (6.1): alcance, EDT, cronograma, hitos, RACI, reglas, riesgos y reserva. | Reunión presencial y acta firmada. | Alto | Sí |
+| C2 | Reunión semanal de seguimiento | Estado de paquetes (6.2): avance, horas, próximos 7 días, impedimentos, riesgos e indicadores. | Reunión de 45 min y minuta en tablero. | Alto | No |
+| C3 | Reunión diaria de obra | Plan del día, frentes, metros zanjeados/cableados, materiales, seguridad y bloqueos. | Charla de 15 min y parte diario. | Medio | No |
+| C4 | Informe quincenal de avance | Semáforo, indicadores, logros, desvíos, acciones, decisiones solicitadas al cliente y próximas actividades. | Informe PDF de 1–2 páginas. | Medio | Sí |
+| C5 | Revisión de hito y acta de aceptación | Verificación del entregable contra criterios de aceptación, observaciones y firma. | Reunión y acta firmada. | Alto | Sí |
+| C6 | Solicitud de cambio | Motivo, descripción, impacto en horas, días y riesgos, alternativas y decisión sobre cambio de alcance/plazo/esfuerzo. | Formulario y registro de cambios. | Alto | Sí |
+| C7 | Informe mensual a la dirección | Indicadores de plazo/esfuerzo, reserva consumida, riesgos altos y fechas de liberación de personas. | Resumen ejecutivo de 1 página. | Bajo | Sí |
+| C8 | Coordinación de asignación de personas | Días asignados, liberaciones, picos de carga y reemplazos. | Reunión breve y planilla. | Medio | No |
+| C9 | Orden de compra y seguimiento | Compras 1.7 y 2.1: cantidades, especificaciones, fechas/lugar de entrega, remitos y garantías. | Orden firmada, confirmación escrita y seguimiento. | Alto | Sí |
+| C10 | Soporte del software | Licencias, versión, activación, incidencias y cambio de titular del soporte. | Ticket del proveedor. | Alto | No |
+| C11 | Coordinación técnica con la central | Protocolo de eventos/zonas (1.5), pruebas (3.4), simulacro (5.1) y resultados. | Protocolo firmado y planilla de pruebas. | Alto | Sí |
+| C12 | Aviso de obra | Sectores/días de trabajo, cortes de energía, circulación restringida y contacto en obra. | Correo y cartelera en taller/patio. | Bajo | No |
+| C13 | Capacitación de usuarios | App, respuesta a alarmas, contacto con central, perfiles y encuesta de satisfacción. | Sesión práctica, manual PDF y guía impresa. | Medio | Sí |
+| C14 | Protección de datos y cartel | Ley 25.326 y Disposición 10/2015: manual de tratamiento, lugares, conservación, responsable, cartel y perfiles de acceso. | Dossier PDF y carteles en accesos. | Alto (dossier); bajo (cartel) | Sí |
+| C15 | Tablero del proyecto | Cronograma, RACI, tareas, indicadores, riesgos, actas y documentos vigentes. | Tablero web y carpeta compartida. | Alto (equipo); medio (sponsor) | No |
+| C16 | Documentación para aseguradora | Descripción general, acta de recepción y monitoreo contratado; sin planos ni ubicaciones de cobertura. | Nota y certificado PDF. | Bajo | Sí |
+| C17 | Reunión de cierre e informe final | OKR, indicadores finales, reserva, lecciones aprendidas, traspaso de soporte y garantías. | Reunión, informe y resumen ejecutivo. | Alto (informe); bajo (resumen) | Sí |
+| C18 | Aviso de incidente | Hecho que afecta seguridad, personas o plazo; impacto y medida inmediata. | Llamada y registro escrito dentro de 24 h. | Bajo (aviso); alto (registro) | Sí |
 
-> **Nivel de detalle:** Alto para el equipo y las instancias técnicas donde se toman decisiones; Medio para la coordinación operativa y la capacitación; Bajo para el informe ejecutivo al sponsor.  
-> **Canal:** *Interactivo* (reuniones y llamadas), *Push* (se envían correos, informes y actas) y *Pull* (consulta de documentos en el repositorio compartido).
+## 3.2 Quién, a quién, por dónde y cuándo
 
-## Flujo de comunicación
+| ID | Responsable | Receptores | Canal / herramienta | Frecuencia | Indicadores |
+|---|---|---|---|---|---|
+| C1 | Renzo | Sponsor, dirección integradora y equipo | Interactivo; reunión en cliente y acta PDF por correo | Una vez, 01/03/2027 | Línea base I1–I6 |
+| C2 | Renzo | Equipo | Interactivo; presencial/videollamada y tablero | Lunes semanal (10 reuniones) | I1, I3, I5, I7, I8, I9 |
+| C3 | Gabriel S. | Capataz y cuadrilla | Interactivo; charla presencial y parte diario | Diaria, días hábiles Fase 2 (15/03–16/04) | Insumo I1 e I3 |
+| C4 | Renzo | Sponsor; copia a dirección integradora | Push; correo | 12/03, 29/03, 09/04, 23/04 y 07/05 | I1, I2, I4, I5, I6, I9 |
+| C5 | Renzo (Gabriel N. en H3) | Sponsor; en H4 también dirección general cliente | Interactivo; reunión y acta PDF | H1 12/03, H2 20/04, H3 05/05, H4 10/05 | I2, I6 |
+| C6 | Solicitante; Renzo analiza impacto | Sponsor (decide) y equipo | Push + interactivo; correo, reunión y tablero | A demanda; respuesta máx. 5 días hábiles | I2, I4 |
+| C7 | Renzo | Dirección integradora | Push; correo | 31/03, 30/04 y cierre 11/05 | I1, I2, I3, I4, I8, I9 |
+| C8 | Renzo | Jefes de área integradora | Interactivo; reunión y planilla compartida | Quincenal y ante cambios | I8 |
+| C9 | Renzo (orden); Gabriel S. (recepción) | Proveedor hardware | Push + interactivo; correo y llamada | Orden 12/03; seguimiento semanal hasta entrega 09/04 | I2 |
+| C10 | Lucía | Proveedor software | Push; portal de tickets y correo | A demanda en 1.4, 3.1, 4.2; traspaso al cierre | — |
+| C11 | Gabriel N. | Jefe de operaciones central | Interactivo; reunión/videollamada y correo | 09/03, 27/04, 28/04 y 06/05 | I7 |
+| C12 | Gabriel S. redacta; sponsor difunde | Administración, sereno, taller y patio | Push; correo interno y cartelera | Semanal en Fase 2 y 48 h antes de cada corte | — |
+| C13 | Lucía | Sereno y administración | Interactivo + pull; sesión presencial y manual compartido | 06/05 y 07/05 | I10 |
+| C14 | Lucía | Sponsor (inscripción AAIP); vecinos/transeúntes mediante cartel | Push; correo y cartel físico | Dossier 09/04; carteles antes de grabar (14/04) | — |
+| C15 | Lucía mantiene; cada responsable actualiza | Equipo; sponsor y dirección con lectura | Pull; Asana y carpeta compartida | Continua; cierre semanal viernes | Todos |
+| C16 | Renzo prepara; sponsor envía | Aseguradora cliente | Push; correo del cliente | Una vez, después de H4 (11/05) | — |
+| C17 | Renzo | Sponsor, dirección cliente (resumen), dirección integradora, jefes y equipo | Interactivo + push; reunión e informe PDF | Una vez, 11/05 | Todos, valores finales |
+| C18 | Quien detecta informa a Renzo | Renzo; sponsor si afecta cliente; central si afecta monitoreo | Interactivo; teléfono, luego correo y tablero | Inmediata, a demanda | I9 |
+
+**Cobertura:** los 18 interesados del registro reciben al menos una comunicación. Las 12 comunicaciones formales son C1, C4, C5, C6, C7, C9, C11, C13, C14, C16, C17 y C18.
+
+## 3.3 Flujo de comunicación
+
+El líder de proyecto consolida la información del equipo y es el único interlocutor del proyecto con el sponsor. Cada integrante se comunica directamente con el externo que le corresponde según la RACI. El sponsor canaliza los avisos internos del cliente y presenta la documentación ante la AAIP y la aseguradora.
 
 ```mermaid
-flowchart TD
-    EQ["Equipo interno<br/>LP, INF, SIS y DET"] -->|"Reunión semanal: avance, bloqueos y próximos pasos"| LP["Renzo<br/>Líder de proyecto"]
-    LP -->|"Informe quincenal y alertas"| SP["Lic. Carlos Arismendi<br/>Sponsor"]
-    SP -->|"Aprobaciones y decisiones"| LP
-    INF["Gabriel S.<br/>Infraestructura"] -->|"Coordinación diaria de obra"| CUA["Capataz y cuadrilla"]
-    LP -->|"Compras y fechas de entrega"| PHW["Proveedor de hardware"]
-    SIS["Lucía<br/>Sistemas y documentación"] <-->|"Licencias, activación e incidencias"| PSW["Proveedor de software"]
-    DET["Gabriel N.<br/>Detección y calibración"] <-->|"Protocolo, integración y pruebas"| CEN["Central de monitoreo"]
-    SIS -->|"Manuales y capacitación"| USR["Usuarios del cliente"]
-    DET -->|"Simulacro y validación operativa"| USR
-    LP -->|"Hitos, recepción y actas"| SP
+flowchart TB
+    subgraph INT["Equipo de la integradora"]
+        REN["Renzo<br/>Líder de proyecto"]
+        GS["Gabriel S.<br/>Infraestructura y redes"]
+        LU["Lucía<br/>Sistemas y documentación"]
+        GN["Gabriel N.<br/>Detección y enlace"]
+        DIR["Dirección de la integradora"]
+        JEF["Jefes de área"]
+    end
+    subgraph CLI["Cliente"]
+        SP["Sponsor"]
+        DG["Dirección general"]
+        USR["Sereno y administración"]
+        TALL["Taller y patio"]
+        ASEG["Aseguradora"]
+        AAIP["AAIP / vecinos y transeúntes"]
+    end
+    subgraph EXT["Proveedores y operación"]
+        CU["Capataz y cuadrilla"]
+        HW["Proveedor de hardware"]
+        SW["Proveedor de software"]
+        CEN["Central de monitoreo"]
+    end
+    GS -->|"C2"| REN
+    LU -->|"C2"| REN
+    GN -->|"C2"| REN
+    REN -->|"C1, C7"| DIR
+    REN -->|"C8"| JEF
+    REN -->|"C1, C4-C6, C17"| SP
+    SP -->|"C12, C14, C16"| CLI
+    GS -->|"C3"| CU
+    REN -->|"C9"| HW
+    LU -->|"C10"| SW
+    GN -->|"C11"| CEN
+    LU -->|"C13"| USR
+    GS -->|"C12"| TALL
+    LU -->|"C14"| AAIP
+    REN -->|"C16"| ASEG
+    REN -->|"C15"| INT
+    REN -->|"C18"| SP
 ```
 
-El líder de proyecto centraliza el estado general y las decisiones que requieren coordinación entre áreas. Las comunicaciones técnicas y operativas se realizan directamente entre los responsables de cada paquete y los actores externos involucrados, manteniendo informado al líder cuando afectan plazo, esfuerzo, alcance o aceptación.
+## 3.4 Calendario
+
+| Fecha / período | Comunicación | Actividad |
+|---|---|---|
+| 01/03/2027 | C1 | Reunión de inicio y línea base. |
+| 09/03/2027 | C11 | Coordinación técnica inicial con la central. |
+| 12/03/2027 | C4, C5, C9 | Informe quincenal, Hito 1 y orden de compra. |
+| 15/03–16/04 | C3, C12 | Coordinación diaria de obra y avisos a afectados. |
+| 29/03/2027 | C4 | Informe quincenal. |
+| 31/03/2027 | C7 | Informe mensual a dirección integradora. |
+| 09/04/2027 | C4, C9, C14 | Informe, seguimiento de entrega y dossier de datos. |
+| 20/04/2027 | C5 | Revisión y aceptación Hito 2. |
+| 23/04/2027 | C4 | Informe quincenal. |
+| 27/04 y 28/04 | C11 | Coordinación técnica y pruebas con central. |
+| 30/04/2027 | C7 | Informe mensual a dirección integradora. |
+| 05/05/2027 | C5, C11 | Hito 3 y coordinación con central. |
+| 06/05 y 07/05 | C11, C13 | Prueba final y capacitación. |
+| 07/05/2027 | C4 | Último informe quincenal. |
+| 10/05/2027 | C5 | Revisión y aceptación Hito 4. |
+| 11/05/2027 | C7, C16, C17 | Cierre, documentación para aseguradora e informe final. |
+| Continua | C2, C8, C15, C18 | Seguimiento semanal, asignaciones, tablero e incidentes. |
 
 ## Herramientas
 
-| Herramienta | Uso | Quién tiene acceso |
-|-------------|-----|--------------------|
-| Correo electrónico corporativo | Envío de informes al sponsor, órdenes de compra, confirmaciones de entrega, comunicaciones formales y actas. | Líder de proyecto, integrantes internos y contactos externos que deban recibir comunicaciones formales. |
-| Repositorio compartido del proyecto | Guardar versiones vigentes de cronograma, ingeniería, entregables, manuales, actas y registros de seguimiento. | Equipo interno; acceso externo limitado y autorizado según el documento que corresponda. |
-| Reuniones presenciales / videollamadas | Seguimiento semanal, coordinación diaria de obra, reuniones técnicas y capacitación. | Participantes convocados para cada instancia. |
-| Teléfono / mensajería instantánea | Resolver consultas operativas urgentes, coordinar accesos y avisar bloqueos que no pueden esperar al siguiente informe. | Líder, responsables técnicos, capataz y contactos de proveedores o central según necesidad. No reemplaza el registro formal. |
-| Bitácora y registros de prueba | Registrar avance de obra, incidencias, calibraciones, pruebas, falsas alarmas y acciones correctivas. | Responsables técnicos y líder; extractos pertinentes para central, proveedor o sponsor cuando corresponda. |
+| Herramienta | Uso | Acceso |
+|---|---|---|
+| Correo corporativo | Informes, órdenes de compra, confirmaciones, comunicaciones formales y actas. | Líder, equipo y contactos externos destinatarios. |
+| Repositorio compartido | Versiones vigentes de cronograma, ingeniería, entregables, manuales, actas y registros. | Equipo; acceso externo limitado y autorizado. |
+| Asana / tablero web | Paquetes, tareas, indicadores, riesgos, responsables y estado. | Equipo; sponsor y dirección con lectura. |
+| Reuniones / videollamadas | Inicio, seguimiento, obra, coordinación técnica, hitos y capacitación. | Participantes convocados. |
+| Teléfono / mensajería | Consultas urgentes, accesos y bloqueos operativos. No sustituye el registro formal. | Líder, responsables, capataz y contactos necesarios. |
+| Portal de tickets | Licencias, activación e incidencias del software. | Lucía y proveedor de software. |
+| Bitácora y registros de prueba | Avance, incidencias, calibraciones, pruebas, falsas alarmas y acciones correctivas. | Responsables técnicos y líder; extractos según necesidad. |
+| Carteleras y carteles físicos | Afectaciones de obra y aviso de videovigilancia. | Personal, vecinos y transeúntes según ubicación. |
 
 ## Escalamiento
 
 | Nivel | Quién resuelve | Plazo máximo | Si no se resuelve |
-|:-----:|----------------|:------------:|-------------------|
-| 1 | Responsable del paquete involucrado: Gabriel S., Lucía o Gabriel N.; en obra, Gabriel S. coordina con el capataz. | 1 día hábil. Los bloqueos de seguridad o que detengan la obra se comunican inmediatamente. | Se informa al líder de proyecto (nivel 2), con descripción del impacto y alternativas. |
-| 2 | Renzo — Líder de proyecto. Coordina recursos, prioridades, proveedores y acciones correctivas dentro de su autoridad. | 1 día hábil para definir una respuesta o elevar la decisión. | Se eleva al sponsor (nivel 3) cuando requiere aprobación, cambio contractual, recursos adicionales o afecta un hito comprometido. |
-| 3 | Lic. Carlos Arismendi — Sponsor / director de seguridad del cliente. | 2 días hábiles, o antes si la decisión afecta una actividad crítica. | Si no hay decisión dentro del plazo, Renzo registra el bloqueo, comunica su impacto y mantiene suspendida la actividad que requiera autorización; no se ejecutan cambios contractuales sin aprobación. |
+|:---:|---|:---:|---|
+| 1 | Responsable del paquete: Gabriel S., Lucía o Gabriel N.; en obra Gabriel S. coordina con el capataz. | 1 día hábil. Bloqueos de seguridad o de obra: inmediato. | Eleva a Renzo (nivel 2), indicando impacto y alternativas. |
+| 2 | Renzo, líder de proyecto. Coordina recursos, prioridades, proveedores y acciones dentro de su autoridad. | 1 día hábil para responder o elevar. | Eleva al sponsor si requiere aprobación, cambio contractual, recursos adicionales o afecta un hito. |
+| 3 | Lic. Carlos Arismendi, sponsor / director de seguridad del cliente. | 2 días hábiles, o antes ante actividad crítica. | Renzo registra el bloqueo e impacto; no se ejecutan cambios contractuales sin aprobación. |
 
-> Los incidentes de seguridad, exposición de información sensible o fallas que comprometan la operación se comunican inmediatamente al líder y al contacto responsable del cliente, sin esperar los plazos ordinarios de escalamiento.
+> Incidentes de seguridad, exposición de información sensible o fallas que comprometan la operación se comunican inmediatamente al líder y al contacto responsable del cliente, sin esperar los plazos ordinarios.
 
 ## Restricciones de la comunicación
 
-- **Confidencialidad y seguridad:** los planos de ubicación de cámaras y sensores, zonas críticas, credenciales, perfiles de usuario, configuraciones de red y protocolos de seguridad son información restringida. Se comparte únicamente con personas que la necesitan para cumplir sus responsabilidades.
-- **Credenciales:** las contraseñas y claves de acceso no deben incluirse en informes, actas ni grupos de mensajería. Se transfieren por un mecanismo seguro y solo a usuarios autorizados.
-- **Registro formal:** las decisiones que afecten alcance, plazo, esfuerzo, compras, aceptación o cambios de configuración deben quedar registradas en el repositorio o mediante correo/acta. Una llamada o mensaje instantáneo sirve para alertar, pero no sustituye el registro.
-- **Control de versiones:** los documentos técnicos y entregables deben indicar su versión y fecha. El equipo debe trabajar sobre la versión vigente para evitar ejecutar instalaciones o configuraciones con información desactualizada.
-- **Idioma:** las comunicaciones y documentos del proyecto se redactan en español. Los términos técnicos o nombres de productos pueden conservar su denominación original cuando sea necesario.
-- **Disponibilidad:** las reuniones ordinarias se programan en días hábiles y dentro de los horarios coordinados con el cliente y los contratistas. La observación del sistema durante siete días corridos funciona las 24 horas; las incidencias se registran durante todo el período y se escalan según su criticidad.
-- **Destinatarios externos:** proveedores, central de monitoreo, cuadrilla y usuarios reciben únicamente la información necesaria para su intervención. El sponsor recibe información ejecutiva y decisiones relevantes, no datos técnicos o personales que no necesite.
-- **Trazabilidad:** se conservan informes, órdenes de compra, confirmaciones de entrega, listas de asistencia, registros de pruebas, incidencias y actas de aceptación como evidencia de las comunicaciones y decisiones.
+- **Confidencialidad:** planos de cámaras/sensores, zonas críticas, credenciales, perfiles, configuraciones de red y protocolos son información restringida; se comparte solo con quienes la necesitan.
+- **Credenciales:** contraseñas y claves no se incluyen en informes, actas ni grupos de mensajería. Se transfieren por un mecanismo seguro a usuarios autorizados.
+- **Registro formal:** decisiones sobre alcance, plazo, esfuerzo, compras, aceptación o configuración deben registrarse en repositorio, correo o acta. Llamadas y mensajes alertan, pero no sustituyen el registro.
+- **Control de versiones:** documentos técnicos y entregables indican versión y fecha; se trabaja sobre la versión vigente.
+- **Idioma:** comunicaciones y documentos en español; nombres técnicos o de productos conservan su denominación cuando corresponda.
+- **Disponibilidad:** reuniones ordinarias en días hábiles y horarios coordinados. La observación de siete días corridos funciona 24 horas; incidencias se registran y escalan según criticidad.
+- **Destinatarios externos:** proveedores, central, cuadrilla y usuarios reciben solo la información necesaria para su intervención.
 
 ---
 
