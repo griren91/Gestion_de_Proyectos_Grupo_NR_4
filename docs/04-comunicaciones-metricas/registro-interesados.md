@@ -1,46 +1,83 @@
 # 📇 Registro de Interesados (Parte A)
 
-> Registro elaborado a partir de los roles y actores definidos en `matriz-raci.md`. Se consideran interesados internos y externos que pueden influir en el proyecto, verse afectados por sus resultados o aportar información necesaria.
+> Registro basado en la matriz RACI de la Tarea 4 y ampliado con los actores internos y externos identificados en la Tarea 5. Se incluyen interesados que ejecutan o aprueban paquetes, asignan recursos, reciben información o pueden verse afectados por la obra y por la operación del sistema.
 
-| ID | Interesado (nombre / rol) | Influencia (A/M/B) | Interés (A/M/B) | Información que necesita | Propósito (para qué la necesita) | Estrategia de comunicación |
-|----|---------------------------|:------------------:|:---------------:|--------------------------|----------------------------------|----------------------------|
-| S1 | **Lic. Carlos Arismendi — Sponsor / director de seguridad del cliente** | A | A | Estado general, hitos, desvíos de plazo y esfuerzo, riesgos relevantes, decisiones pendientes y resultados de pruebas. | Asegurar que el proyecto cumpla los objetivos del cliente y aprobar el plan, las órdenes de compra y la recepción final. | Gestionar de cerca. Informe quincenal y comunicación inmediata ante desvíos que requieran decisión; participación en los hitos de aprobación y recepción. |
-| S2 | **Renzo — Líder de proyecto** | A | A | Avance de paquetes EDT, cronograma, esfuerzo consumido, riesgos, compras, cambios, dependencias y estado de los entregables. | Coordinar el trabajo, tomar decisiones operativas, anticipar desvíos y mantener informado al sponsor. | Gestionar de cerca. Seguimiento diario propio, reunión semanal con el equipo y contacto directo con responsables y proveedores cuando haya impedimentos. |
-| S3 | **Gabriel S. — Infraestructura y redes** | M | A | Ingeniería de red y energía, especificaciones y fechas de entrega de equipos, permisos de acceso, secuencia de obra, avances de la cuadrilla y criterios de instalación. | Ejecutar la ingeniería, coordinar y supervisar la obra física, y asegurar que la infraestructura quede lista para la integración. | Mantener informado y coordinar de cerca durante montaje. Reunión diaria de 15 minutos con el capataz durante la obra y reunión semanal del equipo. |
-| S4 | **Lucía — Sistemas, software y documentación** | M | A | Versión y licencias del VMS, requisitos de instalación, perfiles de usuario, incidencias, criterios de documentación y fechas de capacitación y traspaso. | Configurar y documentar la solución, preparar a los usuarios y facilitar la continuidad operativa. | Mantener informada. Coordinación semanal con el líder y contacto puntual con el proveedor de software; revisión de manuales y capacitación con usuarios. |
-| S5 | **Gabriel N. — Detección, calibración y enlace** | M | A | Diseño de cobertura, ubicación de sensores y cámaras, parámetros de calibración, protocolo de central, resultados de pruebas y registro de falsas alarmas. | Configurar y calibrar el sistema, validar la integración y demostrar el funcionamiento mediante pruebas y simulacro. | Mantener informado y consultar en decisiones técnicas. Reunión semanal y coordinación específica con la central durante integración, observación y simulacro. |
-| S6 | **Capataz y cuatro operarios — Cuadrilla contratista** | M | A | Planos y especificaciones de montaje, frentes habilitados, prioridades, condiciones de seguridad, secuencia de trabajo y criterios de aceptación de la instalación. | Ejecutar zanjeo, canalizaciones, tendido de cableado y montaje de postes, cámaras y sensores conforme al alcance contratado. | Mantener informados y coordinar diariamente. Instrucciones de Gabriel S. y reunión diaria de 15 minutos durante la Fase 2; registrar avances e impedimentos. |
-| S7 | **Responsable de logística y despacho — Proveedor de hardware** | M | M | Especificaciones, cantidades, órdenes de compra, dirección y ventana de entrega, recepción y requisitos de garantía. | Preparar y entregar los equipos requeridos en tiempo y forma, y atender faltantes o reclamos de garantía. | Mantener satisfecho e informado en los hitos de compra y entrega. Comunicación por orden de compra y confirmación de despacho; escalar demoras al líder. |
-| S8 | **Ingeniero de soporte — Proveedor del software** | M | M | Versión contratada, licencias, datos del entorno, requisitos de activación, incidencias y resultados de las pruebas de integración. | Proveer licencias y asistencia técnica para la activación y el funcionamiento de la plataforma. | Mantener satisfecho. Contacto técnico a demanda en licencias, activación y resolución de incidencias; informar avances y cierre de cada solicitud. |
-| S9 | **Jefe de operaciones — Central de monitoreo** | M | A | Protocolo de comunicación, configuración del enlace, eventos y alarmas esperados, ventanas de prueba y resultados de integración. | Asegurar que la solución se comunique correctamente con la central y que los eventos sean recibidos y gestionados. | Mantener informado y consultar de cerca en integración. Coordinación técnica antes de las pruebas, durante las pruebas de punta a punta y en el simulacro. |
-| S10 | **Sereno y personal de administración — Usuarios del cliente** | B | A | Funciones de la aplicación, perfiles y permisos, uso cotidiano, respuesta ante alarmas, manuales, capacitación y canales de soporte. | Utilizar correctamente el sistema, aportar necesidades operativas y validar que la solución responda al uso real. | Mantener informados e involucrar en las instancias pertinentes. Consulta sobre zonas y perfiles, revisión de manuales, capacitación y participación en el simulacro. |
+## Criterios de valoración
 
-> **Criterio de clasificación:** A = alto, M = medio, B = bajo. La influencia refiere a la capacidad de afectar decisiones o resultados; el interés, al grado en que el proyecto afecta al interesado o requiere su participación. La estrategia se adapta por fase: por ejemplo, la cuadrilla tiene influencia e interés especialmente altos durante el montaje.
+| Nivel | Influencia (poder sobre el proyecto) | Interés (cuánto lo afecta el resultado) |
+|:-----:|--------------------------------------|-----------------------------------------|
+| **A – Alto** | Puede aprobar, rechazar o detener un entregable, o participa en el camino crítico. | El resultado cambia su trabajo diario o su responsabilidad. |
+| **M – Medio** | Puede demorar una tarea o condicionar cómo se realiza. | Lo afecta en una parte acotada o durante un período limitado. |
+| **B – Bajo** | No puede cambiar el resultado del proyecto. | Lo afecta poco o de manera indirecta. |
+
+La estrategia se determina por el cruce de influencia e interés: **A/A: gestionar de cerca; influencia A e interés menor: mantener satisfecho; influencia menor e interés A: mantener informado; el resto: monitorear**. Se ajusta la intensidad según la fase y la participación concreta del interesado.
+
+## Registro
+
+| ID | Interesado | Grupo | Rol en el proyecto | RACI | Influencia | Interés | Información que necesita | Propósito | Estrategia | Comunicaciones |
+|----|------------|-------|-------------------|------|:----------:|:-------:|--------------------------|-----------|-----------|----------------|
+| S1 | **Renzo** | Equipo | Líder de proyecto | LP | A | A | Estado integral: avance, horas, desvíos, riesgos y decisiones pendientes. | Planificar, controlar y decidir; rendir cuentas ante el sponsor y la dirección. | Gestionar de cerca. Centraliza la información y decide en el nivel 2 de escalamiento. | C1, C2, C4–C9, C15, C17 |
+| S2 | **Gabriel S.** | Equipo | Infraestructura y redes; supervisa la cuadrilla. | INF | A | A | Ingeniería aprobada, fechas de entrega de equipos y avance diario de obra. | Dirigir la obra del camino crítico (Fase 2) y recibir los equipos. | Gestionar de cerca mediante reunión semanal y coordinación diaria de obra. | C2, C3, C9, C12, C15 |
+| S3 | **Lucía** | Equipo | Sistemas, software y documentación. | SIS | M | A | Licencias, cambios de configuración y documentos aprobados. | Activar el software, documentar y capacitar. | Mantener informada mediante reunión semanal y tablero. | C2, C10, C13–C15 |
+| S4 | **Gabriel N.** | Equipo | Detección, calibración y enlace. | DET | A | A | Protocolo con la central, resultados de calibración y registro de eventos. | Lograr la calibración sin falsas alarmas (Hito 3). | Gestionar de cerca mediante reunión semanal y seguimiento diario en Fase 3. | C2, C11, C15 |
+| S5 | **Dirección de la empresa integradora** | Integradora | Asigna recursos y responde por el contrato. | — | A | M | Avance, esfuerzo frente a lo presupuestado, uso de la reserva y riesgos altos. | Asignar personas, autorizar la reserva de gestión y cuidar la relación con el cliente. | Mantener satisfecha: resumen mensual corto, sin detalle operativo. | C1, C7, C17 |
+| S6 | **Jefes de área de la integradora (ingeniería, sistemas e instalación)** | Integradora | Dueños funcionales de las personas en la estructura matricial fuerte. | — | M | A | Qué días trabaja cada persona en el proyecto, cuándo se libera y los picos de carga. | Planificar las otras obras de su área. | Mantener informados mediante coordinación quincenal de asignación. | C8, C17 |
+| S7 | **Encargado por parte del cliente (sponsor)** | Cliente | Sponsor; aprueba el plan, la ingeniería y la recepción. | GER | A | A | Avance frente a hitos, decisiones requeridas, cambios y protección de datos. | Aprobar 6.1, 1.7 y 5.2; habilitar accesos y destrabar decisiones del cliente. | Gestionar de cerca: informe quincenal, revisiones de hito y aprobación de cambios. | C1, C4–C6, C12, C14–C17 |
+| S8 | **Dirección general de la concesionaria** | Cliente | Contratante; firma el contrato y recibe la obra. | — | A | B | Fecha comprometida, acta de recepción y resultado final. | Confirmar que la inversión se cumple. | Mantener satisfecha a través del sponsor; resumen ejecutivo al cierre. | C5 (Hito 4), C17 |
+| S9 | **Sereno** | Cliente | Usuario principal de la aplicación en horario nocturno. | USR | M | A | Cómo operar la app, qué hacer ante una alarma y cambios en su rutina durante la obra. | Operar el sistema y validar el simulacro. | Mantener informado: avisos de obra, capacitación práctica y guía rápida. | C12, C13 |
+| S10 | **Administración del cliente** | Cliente | Usuarios de la app; coordinan accesos y proveedores. | USR | B | A | Perfiles de usuario, accesos de la cuadrilla y fechas de capacitación. | Usar la app y coordinar la logística interna. | Mantener informada mediante avisos de obra y capacitación. | C12, C13 |
+| S11 | **Personal de taller, patio y servicio técnico** | Cliente | Afectados por la obra; no son usuarios del sistema. | — | B | M | Sectores y días de obra, cortes de energía y circulación restringida. | Organizar su trabajo durante la obra. | Monitorear: avisos breves antes de cada frente o corte. | C12 |
+| S12 | **Cuadrilla (capataz y cuatro operarios)** | Proveedores | Ejecuta zanjeo, cableado y montaje; participa en el camino crítico. | CUA | A | M | Órdenes de trabajo, planos, prioridades del día y normas de seguridad. | Cumplir el plazo de la Fase 2. | Mantener satisfecha mediante reunión diaria de obra y parte diario. | C3 |
+| S13 | **Proveedor del software (soporte técnico)** | Proveedores | Soporte de la plataforma enlatada. | PSW | M | M | Licencias a activar, incidencias y nuevo titular del soporte. | Activar y sostener la plataforma. | Monitorear y atender a demanda por tickets. | C10 |
+| S14 | **Proveedor de hardware (logística y despacho)** | Proveedores | Entrega cámaras, sensores, rack y UPS; participa en el camino crítico. | PHW | A | M | Órdenes de compra, cantidades, fechas y lugar de entrega, garantías. | Entregar a tiempo y cobrar. | Mantener satisfecho: orden de compra formal y seguimiento semanal hasta la entrega. | C9 |
+| S15 | **Central de monitoreo (jefe de operaciones)** | Proveedores | Recibe y atiende los eventos del sistema. | CEN | M | A | Protocolo de eventos, zonas, fechas de prueba y simulacro. | Dar de alta al cliente y atender eventos. | Mantener informada mediante coordinación técnica y protocolo firmado. | C11, C18 |
+| S16 | **Agencia de Acceso a la Información Pública (AAIP)** | Organismo de control | Autoridad de aplicación de la Ley 25.326. | — | A | B | Base de videovigilancia inscripta, manual de tratamiento y cartel informativo. | Controlar que la captación de imágenes sea lícita. | Mantener satisfecha mediante cumplimiento documentado; el trámite lo realiza el cliente. | C14 |
+| S17 | **Aseguradora del cliente** | Otros afectados | Asegura los galpones y la maquinaria. | — | M | B | Descripción general del sistema, acta de recepción y monitoreo contratado. | Actualizar la póliza y el riesgo asegurado. | Monitorear: documentación al cierre, enviada por el cliente. | C16 |
+| S18 | **Vecinos y transeúntes** | Otros afectados | Personas que pueden quedar en el campo de las cámaras. | — | B | B | Que existe videovigilancia y quién responde por las imágenes. | Ejercer sus derechos sobre sus datos. | Monitorear: cartel informativo y cámaras orientadas al interior del predio. | C14 |
+
+**Abreviaturas:** RACI identifica la columna correspondiente en la matriz de la Tarea 4; «—» indica que el interesado no figura como columna de la matriz. LP: líder de proyecto; INF: infraestructura; SIS: sistemas; DET: detección; GER: representante del cliente; USR: usuarios; CUA: cuadrilla; PSW: proveedor de software; PHW: proveedor de hardware; CEN: central de monitoreo.
 
 ## Matriz poder / interés
 
 ```mermaid
 quadrantChart
-    title Matriz poder / interés
+    title Matriz poder / interés de los 18 interesados
     x-axis Bajo interés --> Alto interés
     y-axis Bajo poder --> Alto poder
     quadrant-1 Gestionar de cerca
     quadrant-2 Mantener satisfechos
     quadrant-3 Monitorear
     quadrant-4 Mantener informados
-    S1 Sponsor: [0.95, 0.95]
-    S2 Líder de proyecto: [0.95, 0.90]
-    S3 Infraestructura y redes: [0.90, 0.65]
-    S4 Sistemas y documentación: [0.85, 0.55]
-    S5 Detección y enlace: [0.90, 0.60]
-    S6 Cuadrilla contratista: [0.90, 0.55]
-    S7 Proveedor de hardware: [0.55, 0.55]
-    S8 Proveedor de software: [0.55, 0.55]
-    S9 Central de monitoreo: [0.85, 0.60]
-    S10 Usuarios del cliente: [0.85, 0.25]
+    S1 Renzo: [0.95, 0.95]
+    S2 Gabriel S.: [0.95, 0.95]
+    S3 Lucía: [0.95, 0.35]
+    S4 Gabriel N.: [0.95, 0.95]
+    S5 Dirección integradora: [0.35, 0.95]
+    S6 Jefes de área: [0.95, 0.35]
+    S7 Sponsor: [0.95, 0.95]
+    S8 Dirección cliente: [0.15, 0.95]
+    S9 Sereno: [0.95, 0.55]
+    S10 Administración: [0.95, 0.15]
+    S11 Taller y patio: [0.55, 0.15]
+    S12 Cuadrilla: [0.55, 0.95]
+    S13 Proveedor software: [0.45, 0.45]
+    S14 Proveedor hardware: [0.55, 0.95]
+    S15 Central: [0.95, 0.45]
+    S16 AAIP: [0.15, 0.95]
+    S17 Aseguradora: [0.15, 0.55]
+    S18 Vecinos: [0.15, 0.15]
 ```
 
-> Los valores del gráfico son una representación cualitativa aproximada, no una medición objetiva. Se ubica al sponsor y al líder en «gestionar de cerca»; los responsables técnicos, la cuadrilla y la central requieren coordinación activa; los proveedores deben mantenerse satisfechos e informados; y los usuarios deben mantenerse informados e involucrados en las validaciones.
+| Cuadrante | Interesados | Cómo se gestiona |
+|-----------|-------------|-----------------|
+| Gestionar de cerca | S1 Renzo, S2 Gabriel S., S4 Gabriel N. y S7 sponsor. | Comunicación interactiva y frecuente: reunión semanal, revisiones de hito y aprobación de cambios. El sponsor conoce cada decisión que lo afecta antes de que se tome. |
+| Mantener satisfechos | S5 dirección de la integradora, S8 dirección general del cliente, S12 cuadrilla, S14 proveedor de hardware y S16 AAIP. | Información puntual y sin sorpresas: resúmenes, órdenes de compra, partes diarios y documentación en regla. Cuadrilla y proveedor de hardware participan en el camino crítico. |
+| Mantener informados | S3 Lucía, S6 jefes de área, S9 sereno, S10 administración y S15 central. | Información regular y práctica, adaptada a lo que cada uno necesita hacer: asignación de personas, avisos, capacitación y protocolo con la central. |
+| Monitorear | S11 taller y patio, S13 proveedor del software, S17 aseguradora y S18 vecinos. | Comunicación puntual cuando el proyecto los afecta: avisos de obra, tickets, documentación al cierre y cartel informativo. Revisar semanalmente si alguno cambia de cuadrante. |
+
+## Trazabilidad con la matriz RACI
+
+Las diez columnas de la matriz RACI quedan representadas: LP, INF, SIS y DET corresponden a S1–S4; GER a S7; CUA a S12; PSW a S13; PHW a S14; CEN a S15; y USR se divide en S9 (sereno) y S10 (administración), porque requieren información diferente. Los interesados adicionales S5, S6, S8, S11, S16, S17 y S18 no ejecutan ni aprueban paquetes, pero asignan recursos, condicionan decisiones o pueden verse afectados por el proyecto.
 
 ---
 
